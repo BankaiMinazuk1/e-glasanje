@@ -53,7 +53,7 @@ export const adminUpdateUserSchema = z
 export const questionTypes = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "RANKING", "RATING", "TEXT"] as const;
 
 export const optionInputSchema = z.object({
-  text: z.string().trim().min(1, "Opcija ne može biti prazna.").max(300, "Opcija je predugačka."),
+  text: z.string().trim().min(1, "Opcija ne može biti prazna.").max(500, "Opcija je predugačka."),
 });
 
 export const questionInputSchema = z.object({
@@ -157,7 +157,7 @@ export type VoteInput = z.infer<typeof voteInputSchema>;
 
 export const groupInputSchema = z.object({
   name: z.string().trim().min(2, "Naziv mora imati najmanje 2 znaka.").max(120),
-  description: z.string().trim().max(500).optional().nullable(),
+  description: z.string().trim().max(1000).optional().nullable(),
 });
 
 export const addMemberSchema = z.object({

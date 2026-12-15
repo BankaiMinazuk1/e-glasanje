@@ -11,6 +11,7 @@ export function toUserDto(u: User): UserDto {
     role: u.role,
     isBlocked: u.isBlocked,
     createdAt: u.createdAt.toISOString(),
+    lastLoginAt: u.lastLoginAt?.toISOString() ?? null,
   };
 }
 

@@ -19,6 +19,7 @@ export interface UserDto {
   role: UserRole;
   isBlocked: boolean;
   createdAt: string;
+  lastLoginAt: string | null;
 }
 
 export interface UserSummaryDto {

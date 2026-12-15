@@ -8,7 +8,7 @@ import { useAuth } from "@/components/providers/AuthProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { Avatar, Badge, Button, Card, ConfirmDialog, PageHeader, Pagination } from "@/components/ui";
 import { useDebounce } from "@/hooks/useDebounce";
-import { ROLE_LABEL, formatDate } from "@/lib/format";
+import { ROLE_LABEL, formatDate, formatRelative } from "@/lib/format";
 
 type AdminUser = UserDto & { pollCount: number; voteCount: number };
 
@@ -113,7 +113,10 @@ export default function AdminUsersPage() {
                         <option value="ADMIN">Administrator</option>
                       </select>
                     </td>
-                    <td className="px-5 py-3 text-xs text-slate-500">{u.pollCount} anketa · {u.voteCount} glasova</td>
+                    <td className="px-5 py-3 text-xs text-slate-500">
+                      {u.pollCount} anketa · {u.voteCount} glasova
+                      <span className="block">{u.lastLoginAt ? `prijava ${formatRelative(u.lastLoginAt)}` : "nije se prijavljivao"}</span>
+                    </td>
                     <td className="px-5 py-3">{u.isBlocked ? <Badge color="rose">Blokiran</Badge> : <Badge color="green">Aktivan</Badge>}</td>
                     <td className="px-5 py-3 text-right">
                       {!self && (

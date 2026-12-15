@@ -36,6 +36,8 @@ export const POST = route(async (req) => {
     throw new HttpError(403, "ACCOUNT_BLOCKED", "Vaš nalog je blokiran. Obratite se administratoru.");
   }
 
+  // beležimo vreme poslednje prijave (kolona dodata migracijom 0001)
+  await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, user.id));
   await audit({ actorId: user.id, action: "USER_LOGIN", entityType: "user", entityId: user.id });
 
   const token = signAuthToken({

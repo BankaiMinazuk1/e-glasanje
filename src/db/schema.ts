@@ -66,13 +66,15 @@ export const users = pgTable("users", {
   role: userRoleEnum("role").notNull().default("VOTER"),
   isBlocked: boolean("is_blocked").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  // dodato migracijom 0001: vreme poslednje uspešne prijave (prikazuje se adminu)
+  lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
 });
 
 // Grupe korisnika (npr. "Studentski parlament"), koriste se za pozivanje na ograničene ankete
 export const groups = pgTable("groups", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: varchar("name", { length: 120 }).notNull(),
-  description: varchar("description", { length: 500 }),
+  description: varchar("description", { length: 1000 }), // migracija 0002: proširena sa 500 na 1000
   ownerId: uuid("owner_id")
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
@@ -152,6 +154,9 @@ export const questions = pgTable(
   },
   (t) => [
     index("questions_poll_idx").on(t.pollId),
+    // migracija 0003: redni broj pitanja počinje od 1, a dužina tekstualnog odgovora mora biti pozitivna
+    check("questions_position_check", sql`${t.position} > 0`),
+    check("questions_max_length_check", sql`${t.maxLength} IS NULL OR ${t.maxLength} > 0`),
     check(
       "questions_choices_check",
       sql`${t.minChoices} IS NULL OR ${t.maxChoices} IS NULL OR ${t.minChoices} <= ${t.maxChoices}`,
@@ -171,11 +176,15 @@ export const options = pgTable(
     questionId: uuid("question_id")
       .notNull()
       .references(() => questions.id, { onDelete: "cascade" }),
-    text: varchar("text", { length: 300 }).notNull(),
+    text: varchar("text", { length: 500 }).notNull(), // migracija 0002: proširena sa 300 na 500
     position: integer("position").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("options_question_idx").on(t.questionId)],
+  (t) => [
+    index("options_question_idx").on(t.questionId),
+    // migracija 0003: redni broj opcije počinje od 1
+    check("options_position_check", sql`${t.position} > 0`),
+  ],
 );
 
 // Ko sme da glasa u ograničenoj anketi: pojedinačan korisnik ILI cela grupa
@@ -218,7 +227,11 @@ export const participations = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     votedAt: timestamp("voted_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [unique("participations_poll_user_uq").on(t.pollId, t.userId)],
+  (t) => [
+    unique("participations_poll_user_uq").on(t.pollId, t.userId),
+    // migracija 0003: brža stranica "Moja glasanja" (traži sva učešća jednog korisnika)
+    index("participations_user_idx").on(t.userId),
+  ],
 );
 
 /**
