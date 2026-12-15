@@ -43,3 +43,6 @@ next-env.d.ts
 
 # lokalna podešavanja alata
 /.claude/
+
+# Word privremeni fajlovi
+~$*

@@ -299,10 +299,11 @@ TABLES = [
       "email varchar(255) UNIQUE: ne mogu dva naloga sa istim emailom",
       "pass_hash: bcrypt heš, nikad sama lozinka", "role user_role default VOTER: svako ko se registruje je glasač",
       "is_blocked boolean: blokiran korisnik ne može da se prijavi, a postojeći token mu prestaje da važi",
-      "created_at timestamptz"]),
+      "created_at timestamptz",
+      "last_login_at timestamptz: vreme poslednje prijave; dodata migracijom 0001, upisuje se u login ruti, admin je vidi u listi korisnika"]),
     ("groups", "Imenovane grupe korisnika (npr. Studentski parlament) za brzo pozivanje u ograničene ankete.",
      ["owner_id FK → users ON DELETE CASCADE: brisanjem organizatora brišu se i njegove grupe",
-      "name varchar(120), description varchar(500)"]),
+      "name varchar(120), description varchar(1000) (proširena migracijom 0002)"]),
     ("group_members", "Veza više-prema-više između korisnika i grupa.",
      ["složeni PK (group_id, user_id): isti korisnik ne može dvaput u istu grupu",
       "oba FK sa CASCADE", "created_at = kada je dodat"]),
@@ -319,7 +320,7 @@ TABLES = [
       "max_length: samo za TEXT",
       "kolone koje ne važe za dati tip su NULL (jedna tabela za sve tipove umesto pet tabela)"]),
     ("options", "Ponuđeni odgovori za SINGLE_CHOICE, MULTIPLE_CHOICE i RANKING.",
-     ["question_id FK CASCADE, text varchar(300), position"]),
+     ["question_id FK CASCADE, text varchar(500) (proširena migracijom 0002), position; CHECK position > 0 (migracija 0003)"]),
     ("poll_invites", "Ko sme da glasa u RESTRICTED anketi: pojedinac ILI grupa.",
      ["user_id i group_id su oba nullable, ali CHECK poll_invites_target_check zahteva da je tačno jedno popunjeno",
       "UNIQUE(poll_id, user_id) i UNIQUE(poll_id, group_id): nema duplih poziva",
@@ -426,6 +427,23 @@ d.p(
     "`drizzle.config.ts` kaže drizzle-kit-u gde je šema i gde da piše migracije. Tok rada pri izmeni baze: izmeni se "
     "`schema.ts` → `npm run db:generate` (nastane novi SQL fajl) → `npm run db:migrate` (primeni ga). Drizzle u tabeli "
     "`__drizzle_migrations` pamti koje su migracije već primenjene."
+)
+d.p("Projekat ima četiri migracije različitih tipova (sve su u folderu `src/db/migrations`):")
+d.table(
+    ["Migracija", "Tip", "Šta radi"],
+    [
+        ["0000_init", "kreiranje tabela i stranih ključeva", "CREATE TYPE (enum), CREATE TABLE za svih 11 tabela, FOREIGN KEY, UNIQUE, CHECK, indeksi"],
+        ["0001_users_last_login", "dodavanje kolone", "ALTER TABLE users ADD COLUMN last_login_at"],
+        ["0002_widen_text_columns", "izmena postojeće kolone", "ALTER COLUMN ... SET DATA TYPE: groups.description 500 → 1000, options.text 300 → 500"],
+        ["0003_constraints_and_indexes", "dodatna ograničenja i indeks", "ADD CONSTRAINT CHECK (position > 0, max_length > 0) i CREATE INDEX participations(user_id)"],
+    ],
+    [26, 26, 48],
+    font_sz=18,
+)
+d.p(
+    "Svaka migracija je nastala istim tokom: izmena u `schema.ts` (uz komentar \"migracija 000N\"), pa "
+    "`npx drizzle-kit generate --name ime` i `npm run db:migrate`. Uz svaki SQL fajl drizzle-kit čuva i snimak šeme "
+    "(`meta/000N_snapshot.json`), po kome sledeći put zna šta se promenilo."
 )
 d.p(
     "`src/db/seed.ts` pravi 9 korisnika (admin, 2 organizatora, 6 glasača od kojih je jedan blokiran), grupe, 5+ anketa "
