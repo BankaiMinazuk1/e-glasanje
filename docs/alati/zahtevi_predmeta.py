@@ -209,10 +209,10 @@ z(
     "Svi članovi tima moraju biti dodati kao kolaboratori na repozitorijumu i imati sopstvene komitove.",
     TODO + " dodavanje kolaboratora i prava imena autora.",
     [
-        "Komitovi su podeljeni na tri člana po oblastima (Član 1: baza, prijava, administracija, migracije; Član 2: "
-        "ankete, grupe, editor; Član 3: glasanje, rezultati, dizajn).",
-        "Autori su za sada upisani kao \"Član 1/2/3\". Treba ih zameniti pravim imenima i emailovima sa GitHub naloga, "
-        "da bi se komitovi na GitHub-u povezali sa nalozima članova.",
+        "Komitovi su podeljeni na tri člana po oblastima: Aleksa Stojković (2023/0273) baza, prijava, administracija, "
+        "migracije; Sergej Dokić (2023/0173) ankete, grupe, editor; Aleksa Ćirović (2023/0469) glasanje, rezultati, dizajn.",
+        "Uz ime autora komita stoji i email; on mora biti email sa GitHub naloga člana, da bi GitHub povezao komit sa "
+        "njegovim profilom.",
         "Kolaboratore dodaje vlasnik repozitorijuma: Settings → Collaborators → Add people.",
     ],
 )
@@ -430,7 +430,7 @@ z(
     DONE,
     "Dokumentacija.docx je napravljena po šablonu \"P2 Template Dokumentacija\": ista naslovna strana, ista poglavlja "
     "i stilovi. Generiše se skriptom `docs/alati/dokumentacija.py`, pa se posle izmena lako dopunjava.",
-    "docs/Dokumentacija.docx. " + TODO + " popuniti tabelu na naslovnoj strani (imena, brojevi indeksa, mentor, GitHub link).",
+    "docs/Dokumentacija.docx (imena, brojevi indeksa i GitHub link su upisani). " + TODO + " upisati ime mentora.",
 )
 
 # =====================================================================
@@ -438,10 +438,10 @@ d.h1("Šta još treba da uradite")
 d.table(
     ["Zadatak", "Kako"],
     [
-        ["Prava imena autora komitova", "pošaljite imena i GitHub emailove sva tri člana; zamena autora pa ponovno slanje na GitHub"],
+        ["Emailovi autora komitova", "svaki član treba da ima email sa svog GitHub naloga u komitovima"],
         ["Dodati članove kao kolaboratore", "GitHub → repozitorijum → Settings → Collaborators → Add people"],
         ["Povezati repozitorijum sa Elab organizacijom", "po uputstvu sa Moodle-a iz zahteva predmeta"],
-        ["Naslovna strana dokumentacije", "u Word-u upisati imena, brojeve indeksa, mentora i GitHub link"],
+        ["Mentor na naslovnoj strani", "u Word-u upisati ime mentora (ostalo je popunjeno)"],
         ["Svaki član ima svoje komitove ubuduće", "svako radi izmene na svom računaru i šalje ih sa svog naloga (git commit, git push)"],
     ],
     [36, 64],

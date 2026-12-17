@@ -46,6 +46,50 @@ def _inline(text):
     return "".join(out)
 
 
+
+# Članovi tima i GitHub link za tabelu na naslovnoj strani šablona (Rbr, Ime, Prezime, Broj indeksa).
+TEAM = [
+    ("Aleksa", "Stojković", "2023/0273"),
+    ("Sergej", "Dokić", "2023/0173"),
+    ("Aleksa", "Ćirović", "2023/0469"),
+]
+GITHUB_LINK = "github.com/BankaiMinazuk1/e-glasanje"
+
+
+def _fill_cell(cell, text):
+    """Upisuje tekst u prazan paragraf ćelije (zadržava formatiranje šablona)."""
+    run = '<w:r><w:rPr><w:lang w:val="sr-Latn-RS"/></w:rPr><w:t xml:space="preserve">%s</w:t></w:r>' % (
+        text.replace("&", "&amp;").replace("<", "&lt;")
+    )
+    i = cell.rindex("</w:p>")
+    return cell[:i] + run + cell[i:]
+
+
+def fill_title_table(xml):
+    """Popunjava tabelu članova tima i GitHub link na naslovnoj strani."""
+    i = xml.find("<w:tbl>")
+    if i < 0:
+        return xml
+    j = xml.index("</w:tbl>", i)
+    tbl = xml[i:j]
+    rows = re.findall(r"<w:tr[ >].*?</w:tr>", tbl, re.S)
+    out = tbl
+    for row in rows:
+        cells = re.findall(r"<w:tc>.*?</w:tc>", row, re.S)
+        label = re.sub(r"<[^>]+>", "", cells[0]).strip()
+        values = None
+        if label in ("1.", "2.", "3."):
+            values = TEAM[int(label[0]) - 1]
+        elif label == "GitHub link":
+            values = (GITHUB_LINK,)
+        if not values:
+            continue
+        new_row = row
+        for cell, text in zip(cells[1:], values):
+            new_row = new_row.replace(cell, _fill_cell(cell, text), 1)
+        out = out.replace(row, new_row, 1)
+    return xml[:i] + out + xml[j:]
+
 class Doc:
     def __init__(self, template):
         self.template = template
@@ -212,6 +256,7 @@ class Doc:
         head = s[:end_p]
         if title_page_fn:
             head = title_page_fn(head)
+        head = fill_title_table(head)
         sect = s[s.rindex("<w:sectPr"):]
         s = head + "".join(self.body) + sect
         io.open(docp, "w", encoding="utf-8", newline="").write(s)

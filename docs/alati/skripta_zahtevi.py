@@ -491,7 +491,7 @@ zahtev(
     "Svaki član tima mora imati vidljiv doprinos kroz Git komitove.",
     [
         "Komitovi su podeljeni na tri člana po oblastima:",
-        "Član 1: baza, prijava, administracija; Član 2: ankete, grupe, editor; Član 3: glasanje, rezultati, dizajn.",
+        "Aleksa Stojković: baza, prijava, administracija; Sergej Dokić: ankete, grupe, editor; Aleksa Ćirović: glasanje, rezultati, dizajn.",
         "GitHub Actions (CI) pri svakom push-u proverava lint, tipove, migracije i build.",
     ],
     [

@@ -1352,15 +1352,15 @@ d.p(
 d.table(
     ["Član", "Oblast"],
     [
-        ["Član 1", "postavka projekta, plan, šema baze, tipovi, infrastruktura (http, auth, sesija, rate limit, audit), "
+        ["Aleksa Stojković", "postavka projekta, plan, šema baze, tipovi, infrastruktura (http, auth, sesija, rate limit, audit), "
                    "Zod, prijava/registracija, API za korisnike i administraciju, seed, stranice prijave, admin panel"],
-        ["Član 2", "logika i API anketa, grupe i pozivi, editor anketa, stranice organizatora i grupa, README i CI"],
-        ["Član 3", "glasanje, rezultati, SSE i planer, dizajn sistem i layout, početna i lista anketa, stranica ankete, moja glasanja"],
+        ["Sergej Dokić", "logika i API anketa, grupe i pozivi, editor anketa, stranice organizatora i grupa, README i CI"],
+        ["Aleksa Ćirović", "glasanje, rezultati, SSE i planer, dizajn sistem i layout, početna i lista anketa, stranica ankete, moja glasanja"],
     ],
-    [14, 86],
+    [22, 78],
 )
 d.p(
-    "Korisne komande: `git log --oneline --author=\"Član 2\"` (komitovi jednog člana), `git shortlog -sn` (broj komitova "
+    "Korisne komande: `git log --oneline --author=\"Sergej\"` (komitovi jednog člana), `git shortlog -sn` (broj komitova "
     "po autoru), `git show <hash>` (šta je promenjeno u komitu)."
 )
 d.h2("CI (.github/workflows/ci.yml)")
