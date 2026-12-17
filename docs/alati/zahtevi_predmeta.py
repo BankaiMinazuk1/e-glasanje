@@ -207,7 +207,7 @@ z(
 )
 z(
     "Svi članovi tima moraju biti dodati kao kolaboratori na repozitorijumu i imati sopstvene komitove.",
-    TODO + " dodavanje kolaboratora i prava imena autora.",
+    TODO + " dodavanje kolaboratora.",
     [
         "Komitovi su podeljeni na tri člana po oblastima: Aleksa Stojković (2023/0273) baza, prijava, administracija, "
         "migracije; Sergej Dokić (2023/0173) ankete, grupe, editor; Aleksa Ćirović (2023/0469) glasanje, rezultati, dizajn.",
@@ -438,7 +438,7 @@ d.h1("Šta još treba da uradite")
 d.table(
     ["Zadatak", "Kako"],
     [
-        ["Emailovi autora komitova", "svaki član treba da ima email sa svog GitHub naloga u komitovima"],
+        ["Emailovi na GitHub nalozima", "svaki član proverava da je email iz komitova dodat na njegov GitHub nalog (Settings → Emails)"],
         ["Dodati članove kao kolaboratore", "GitHub → repozitorijum → Settings → Collaborators → Add people"],
         ["Povezati repozitorijum sa Elab organizacijom", "po uputstvu sa Moodle-a iz zahteva predmeta"],
         ["Mentor na naslovnoj strani", "u Word-u upisati ime mentora (ostalo je popunjeno)"],
