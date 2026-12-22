@@ -1,9 +1,3 @@
-/**
- * Deljeni DTO tipovi (Data Transfer Object), objekti koji putuju između backenda i frontenda.
- * Isti tipovi se koriste i u API rutama i u React komponentama, pa TypeScript
- * odmah prijavi grešku ako se oblik podataka na jednoj strani promeni.
- */
-
 export type UserRole = "VOTER" | "ORGANIZER" | "ADMIN";
 export type PollType = "ELECTION" | "SURVEY";
 export type PollStatus = "DRAFT" | "SCHEDULED" | "ACTIVE" | "CLOSED" | "ARCHIVED";
@@ -52,7 +46,6 @@ export interface QuestionDto {
   options: OptionDto[];
 }
 
-/** Skraćeni prikaz ankete (kartice i liste). */
 export interface PollSummaryDto {
   id: string;
   title: string;
@@ -68,17 +61,14 @@ export interface PollSummaryDto {
   owner: { id: string; firstName: string; lastName: string };
   questionCount: number;
   voteCount: number;
-  /** Popunjeno samo za prijavljenog korisnika */
   hasVoted?: boolean;
 }
 
-/** Prava trenutnog korisnika nad anketom; frontend na osnovu njih prikazuje dugmad. */
 export interface PollPermissionsDto {
   canVote: boolean;
   canSeeResults: boolean;
   canManage: boolean;
   hasVoted: boolean;
-  /** Razlog zašto korisnik ne može da glasa (za prikaz u interfejsu) */
   voteBlockedReason: string | null;
 }
 
@@ -88,8 +78,6 @@ export interface PollDetailDto extends PollSummaryDto {
   publishedAt: string | null;
   permissions: PollPermissionsDto;
 }
-
-/* ---------------------------- Rezultati ---------------------------- */
 
 export interface OptionResultDto {
   optionId: string;
@@ -101,7 +89,6 @@ export interface OptionResultDto {
 export interface RankingResultDto {
   optionId: string;
   text: string;
-  /** Borda bodovi: prvo mesto nosi n bodova, poslednje 1 */
   points: number;
   averageRank: number | null;
 }
@@ -145,14 +132,11 @@ export interface PollResultsDto {
   pollId: string;
   status: PollStatus;
   totalVotes: number;
-  /** Broj korisnika sa pravom glasa (samo kod ograničenih anketa) */
   eligibleCount: number | null;
   turnoutPercent: number | null;
   questions: QuestionResultDto[];
   generatedAt: string;
 }
-
-/* ---------------------------- Ostalo ---------------------------- */
 
 export interface Paginated<T> {
   items: T[];
@@ -208,7 +192,6 @@ export interface AdminStatsDto {
   topPolls: { id: string; title: string; votes: number }[];
 }
 
-/** Oblik greške koji vraća svaki endpoint */
 export interface ApiErrorBody {
   error: { code: string; message: string; details?: unknown };
 }

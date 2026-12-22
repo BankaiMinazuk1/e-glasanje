@@ -6,7 +6,6 @@ import { effectiveStatus } from "./polls";
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-/** Broj korisnika sa pravom glasa u ograničenoj anketi: direktno pozvani ∪ članovi pozvanih grupa. */
 export async function countEligible(pollId: string): Promise<number> {
   const result = await db.execute<{ n: number }>(sql`
     SELECT count(DISTINCT uid)::int AS n FROM (
@@ -20,10 +19,6 @@ export async function countEligible(pollId: string): Promise<number> {
   return Number(result.rows[0]?.n ?? 0);
 }
 
-/**
- * Računa zbirne rezultate ankete. Sve se sabira u bazi agregatnim upitima (GROUP BY),
- * pa brzina ne zavisi mnogo od broja glasova. Pojedinačni listići se ne vraćaju.
- */
 export async function computeResults(pollId: string): Promise<PollResultsDto> {
   const poll = await db.query.polls.findFirst({
     where: eq(polls.id, pollId),
@@ -38,10 +33,8 @@ export async function computeResults(pollId: string): Promise<PollResultsDto> {
 
   const questionIds = poll.questions.map((q) => q.id);
 
-  // 1) ukupan broj listića
   const [{ total }] = await db.select({ total: count() }).from(ballots).where(eq(ballots.pollId, pollId));
 
-  // 2) agregacija odgovora: koliko puta je koja (opcija, rang, ocena) izabrana po pitanju
   const grouped = questionIds.length
     ? await db
         .select({
@@ -56,7 +49,6 @@ export async function computeResults(pollId: string): Promise<PollResultsDto> {
         .groupBy(answers.questionId, answers.optionId, answers.rank, answers.numericValue)
     : [];
 
-  // 3) koliko listića je odgovorilo na svako pitanje (neobavezna pitanja mogu biti preskočena)
   const answered = questionIds.length
     ? await db
         .select({ questionId: answers.questionId, n: countDistinct(answers.ballotId) })
@@ -66,7 +58,6 @@ export async function computeResults(pollId: string): Promise<PollResultsDto> {
     : [];
   const answeredMap = new Map(answered.map((a) => [a.questionId, Number(a.n)]));
 
-  // 4) tekstualni odgovori; kod anonimnih anketa izmešani, da redosled ne otkrije ko je šta napisao
   const textQuestionIds = poll.questions.filter((q) => q.type === "TEXT").map((q) => q.id);
   const texts = textQuestionIds.length
     ? await db
@@ -104,7 +95,6 @@ export async function computeResults(pollId: string): Promise<PollResultsDto> {
       const ranking = q.options
         .map((o) => {
           const optRows = rows.filter((r) => r.optionId === o.id && r.rank != null);
-          // Borda: 1. mesto = n bodova, 2. mesto = n-1, ..., poslednje = 1
           const points = optRows.reduce((s, r) => s + (n - (r.rank as number) + 1) * Number(r.n), 0);
           const times = optRows.reduce((s, r) => s + Number(r.n), 0);
           const rankSum = optRows.reduce((s, r) => s + (r.rank as number) * Number(r.n), 0);
@@ -168,7 +158,6 @@ export async function computeResults(pollId: string): Promise<PollResultsDto> {
   };
 }
 
-/** Pravi CSV fajl sa rezultatima (separator ";" da bi se lepo otvorio u Excelu sa srpskim podešavanjima). */
 export function resultsToCsv(title: string, r: PollResultsDto): string {
   const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const lines: string[] = [];
@@ -197,6 +186,5 @@ export function resultsToCsv(title: string, r: PollResultsDto): string {
     }
     lines.push("");
   });
-  // BOM na početku da Excel prepozna UTF-8 (č, ć, š, ž, đ)
   return "﻿" + lines.join("\r\n");
 }

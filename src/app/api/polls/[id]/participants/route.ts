@@ -7,11 +7,6 @@ import { loadManagedPoll } from "@/lib/polls";
 import { requireUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 
-/**
- * GET /api/polls/:id/participants: ko je glasao (vlasnik i admin).
- *  - anonimna anketa: SAMO lista učesnika (ime, vreme), bez ikakve veze sa odgovorima
- *  - poimenična anketa: i odgovori svakog glasača
- */
 export const GET = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");
@@ -37,7 +32,6 @@ export const GET = route<IdParams>(async (req, { params }) => {
     return NextResponse.json({ anonymous: true, items, ballots: null });
   }
 
-  // poimenična anketa: listići imaju voter_id, pa možemo prikazati ko je šta odgovorio
   const pollBallots = await db
     .select({ id: ballots.id, voterId: ballots.voterId })
     .from(ballots)

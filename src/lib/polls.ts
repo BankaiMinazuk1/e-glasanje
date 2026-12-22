@@ -20,15 +20,6 @@ import type { PollInput } from "./validation";
 import type { SessionUser } from "./session";
 import { notFound } from "./http";
 
-/* =========================================================================
- * STATUS ANKETE
- * ========================================================================= */
-
-/**
- * Stvarni status ankete u ovom trenutku.
- * Status u bazi ažurira planer (svakih 15 s), ali da ne bismo zavisili od njega,
- * status uvek računamo i iz vremena početka i kraja. Server je jedini izvor istine o roku.
- */
 export function effectiveStatus(
   p: Pick<Poll, "status" | "startsAt" | "endsAt" | "closedAt">,
   now = new Date(),
@@ -40,7 +31,6 @@ export function effectiveStatus(
   return "ACTIVE";
 }
 
-/** SQL uslovi za filtriranje po stvarnom statusu (isto pravilo kao effectiveStatus, ali u bazi). */
 export function statusFilter(status: "SCHEDULED" | "ACTIVE" | "CLOSED"): SQL {
   switch (status) {
     case "ACTIVE":
@@ -52,14 +42,8 @@ export function statusFilter(status: "SCHEDULED" | "ACTIVE" | "CLOSED"): SQL {
   }
 }
 
-/** Objavljene ankete (sve osim nacrta i arhiviranih). */
 export const publishedFilter = sql`${polls.status} IN ('SCHEDULED','ACTIVE','CLOSED')`;
 
-/* =========================================================================
- * PRAVA PRISTUPA
- * ========================================================================= */
-
-/** Da li je korisnik pozvan u anketu, direktno ili preko neke od svojih grupa. */
 export async function isInvited(pollId: string, userId: string, runner: typeof db | Tx = db) {
   const rows = await runner
     .select({ one: sql<number>`1` })
@@ -86,10 +70,6 @@ export async function hasParticipated(pollId: string, userId: string, runner: ty
 
 export type PollAccess = PollPermissionsDto & { canView: boolean; status: PollStatus };
 
-/**
- * Centralno mesto za sva pravila pristupa anketi. Koriste ga API rute,
- * glasanje i stream rezultata, pa su pravila svuda ista.
- */
 export async function getPollAccess(poll: Poll, user: SessionUser | null): Promise<PollAccess> {
   const status = effectiveStatus(poll);
   const canManage = !!user && (user.role === "ADMIN" || user.id === poll.ownerId);
@@ -127,7 +107,6 @@ export async function getPollAccess(poll: Poll, user: SessionUser | null): Promi
   };
 }
 
-/** Učitava anketu i proverava da li korisnik sme da je vidi; inače 404 (ne otkrivamo da postoji). */
 export async function loadViewablePoll(pollId: string, user: SessionUser | null) {
   const poll = await db.query.polls.findFirst({ where: eq(polls.id, pollId) });
   if (!poll) throw notFound("Anketa ne postoji.");
@@ -136,7 +115,6 @@ export async function loadViewablePoll(pollId: string, user: SessionUser | null)
   return { poll, access };
 }
 
-/** Učitava anketu kojom korisnik upravlja (vlasnik ili admin). */
 export async function loadManagedPoll(pollId: string, user: SessionUser) {
   const poll = await db.query.polls.findFirst({ where: eq(polls.id, pollId) });
   if (!poll) throw notFound("Anketa ne postoji.");
@@ -144,11 +122,6 @@ export async function loadManagedPoll(pollId: string, user: SessionUser) {
   return poll;
 }
 
-/* =========================================================================
- * SERIJALIZACIJA (red iz baze → DTO)
- * ========================================================================= */
-
-/** Kolone za liste anketa, uključujući broj pitanja i glasova (podupiti). */
 export const pollListColumns = {
   id: polls.id,
   title: polls.title,
@@ -208,7 +181,6 @@ export function toPollSummary(row: PollListRow): PollSummaryDto {
   };
 }
 
-/** Puni prikaz ankete sa pitanjima i pravima trenutnog korisnika. */
 export async function getPollDetail(poll: Poll, access: PollAccess): Promise<PollDetailDto> {
   const full = await db.query.polls.findFirst({
     where: eq(polls.id, poll.id),
@@ -273,11 +245,6 @@ export async function getPollDetail(poll: Poll, access: PollAccess): Promise<Pol
   };
 }
 
-/* =========================================================================
- * KREIRANJE I IZMENA
- * ========================================================================= */
-
-/** Upisuje pitanja i opcije ankete (koristi se pri kreiranju, izmeni i kloniranju). */
 export async function insertQuestions(tx: Tx, pollId: string, input: PollInput["questions"]) {
   for (const [index, q] of input.entries()) {
     const isChoice = q.type === "SINGLE_CHOICE" || q.type === "MULTIPLE_CHOICE" || q.type === "RANKING";

@@ -1,7 +1,6 @@
 import { db, type Tx } from "@/db";
 import { auditLogs } from "@/db/schema";
 
-/** Spisak radnji koje beležimo u revizioni log. */
 export type AuditAction =
   | "USER_REGISTERED"
   | "USER_LOGIN"
@@ -30,10 +29,6 @@ export type AuditAction =
   | "GROUP_MEMBER_ADDED"
   | "GROUP_MEMBER_REMOVED";
 
-/**
- * Upisuje stavku u revizioni log. Može da radi i unutar transakcije (tx).
- * VAŽNO: za glasanje beležimo samo DA JE korisnik glasao, nikad sadržaj glasa.
- */
 export async function audit(
   entry: {
     actorId?: string | null;

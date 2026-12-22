@@ -20,8 +20,6 @@ import { useToast } from "@/components/providers/ToastProvider";
 import { Badge, Button, Card, ErrorBox, Input, Select, Switch, Textarea, cn } from "@/components/ui";
 import { ACCESS_LABEL, QUESTION_TYPE_LABEL, TYPE_LABEL, VISIBILITY_LABEL, formatDateTime, toLocalInput } from "@/lib/format";
 
-/* ---------------------------- stanje forme ---------------------------- */
-
 type OptionForm = { key: string; text: string };
 type QuestionForm = {
   key: string;
@@ -44,7 +42,7 @@ type PollForm = {
   accessMode: "PUBLIC" | "RESTRICTED";
   isAnonymous: boolean;
   resultsVisibility: "LIVE" | "AFTER_VOTE" | "AFTER_CLOSE";
-  startsAt: string; // vrednost za datetime-local
+  startsAt: string;
   endsAt: string;
   questions: QuestionForm[];
 };
@@ -112,7 +110,6 @@ function emptyPoll(): PollForm {
   };
 }
 
-/** Pretvara stanje forme u telo zahteva koje očekuje API (pollInputSchema). */
 function toPayload(f: PollForm) {
   return {
     title: f.title,
@@ -141,10 +138,6 @@ function toPayload(f: PollForm) {
 
 const STEPS = ["Osnovno", "Pitanja", "Pravila i vreme", "Pregled"];
 
-/**
- * Editor ankete u 4 koraka. Koristi se i za kreiranje (POST /api/polls)
- * i za izmenu nacrta (PUT /api/polls/:id).
- */
 export function PollEditor({ initial }: { initial?: PollDetailDto }) {
   const router = useRouter();
   const toast = useToast();
@@ -165,7 +158,6 @@ export function PollEditor({ initial }: { initial?: PollDetailDto }) {
       return { ...f, questions: qs };
     });
 
-  /** Validacija istom Zod šemom kao na serveru; greške se mapiraju po putanji (npr. "questions.0.options"). */
   function validate(): Record<string, string> {
     const parsed = pollInputSchema.safeParse(toPayload(form));
     if (parsed.success) return {};
@@ -219,7 +211,6 @@ export function PollEditor({ initial }: { initial?: PollDetailDto }) {
 
   return (
     <div>
-      {/* indikator koraka */}
       <ol className="mb-8 grid grid-cols-4 gap-2">
         {STEPS.map((label, i) => (
           <li key={label}>
@@ -405,8 +396,6 @@ export function PollEditor({ initial }: { initial?: PollDetailDto }) {
     </div>
   );
 }
-
-/* ---------------------------- editor jednog pitanja ---------------------------- */
 
 function QuestionEditor({
   q,

@@ -6,7 +6,6 @@ import { route } from "@/lib/http";
 import { getSessionUser } from "@/lib/session";
 import { toUserDto } from "@/lib/users";
 
-/** GET /api/auth/me: trenutno prijavljeni korisnik ili { user: null }. */
 export const GET = route(async (req) => {
   const session = await getSessionUser(req);
   if (!session) return NextResponse.json({ user: null });

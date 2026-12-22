@@ -10,7 +10,6 @@ import { useDebounce } from "@/hooks/useDebounce";
 
 type StatusTab = "" | "ACTIVE" | "SCHEDULED" | "CLOSED";
 
-/** Javna lista anketa: pretraga, filteri po statusu i tipu, sortiranje i straničenje (sve na serveru). */
 export default function ExplorePollsPage() {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<StatusTab>("ACTIVE");
@@ -19,9 +18,8 @@ export default function ExplorePollsPage() {
   const [page, setPage] = useState(1);
   const [result, setResult] = useState<{ key: string; data: Paginated<PollSummaryDto> } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const debouncedQ = useDebounce(q, 350); // čeka da korisnik prestane da kuca
+  const debouncedQ = useDebounce(q, 350);
 
-  // vraćanje na prvu stranu pri promeni filtera (podešavanje state-a tokom rendera, bez efekta)
   const filterKey = [debouncedQ, status, type, sort].join("|");
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (prevFilterKey !== filterKey) {
@@ -37,10 +35,9 @@ export default function ExplorePollsPage() {
       .then((d) => !cancelled && setResult({ key: requestKey, data: d }))
       .catch((e) => !cancelled && setError(e.message));
     return () => {
-      cancelled = true; // ignorišemo zakasneli odgovor ako se filter u međuvremenu promenio
+      cancelled = true;
     };
   }, [requestKey]);
-  // dok ne stigne odgovor za trenutne filtere, prikazujemo skeleton
   const data = result?.key === requestKey ? result.data : null;
 
   return (

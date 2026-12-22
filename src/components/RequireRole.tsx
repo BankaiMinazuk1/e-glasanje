@@ -7,13 +7,6 @@ import type { UserRole } from "@/shared/types";
 import { useAuth } from "./providers/AuthProvider";
 import { EmptyState, LinkButton, PageLoader } from "./ui";
 
-/**
- * Zaštita stranica na frontendu: ako korisnik nije prijavljen, preusmerava ga
- * na prijavu; ako nema potrebnu ulogu, prikazuje poruku.
- *
- * VAŽNO: ovo je samo za korisničko iskustvo. Prava zaštita je na serveru:
- * svaka API ruta ponovo proverava token i ulogu.
- */
 export function RequireRole({ roles, children }: { roles?: UserRole[]; children: ReactNode }) {
   const { user, loading } = useAuth();
   const router = useRouter();

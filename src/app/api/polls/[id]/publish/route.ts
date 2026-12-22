@@ -9,10 +9,6 @@ import { publishPollEvent } from "@/lib/realtime";
 import { requireUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 
-/**
- * POST /api/polls/:id/publish: objava nacrta.
- * Ako je vreme početka već prošlo, anketa odmah postaje ACTIVE, inače SCHEDULED.
- */
 export const POST = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

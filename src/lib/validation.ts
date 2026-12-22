@@ -1,12 +1,5 @@
 import { z } from "zod";
 
-/**
- * Zod šeme za validaciju ulaznih podataka.
- * Iste šeme koristi i frontend (forme), pa su pravila na jednom mestu.
- */
-
-/* ------------------------------ Korisnici ------------------------------ */
-
 const password = z
   .string()
   .min(8, "Lozinka mora imati najmanje 8 znakova.")
@@ -47,8 +40,6 @@ export const adminUpdateUserSchema = z
   .refine((v) => v.role !== undefined || v.isBlocked !== undefined, {
     message: "Nema izmena.",
   });
-
-/* ------------------------------ Ankete ------------------------------ */
 
 export const questionTypes = ["SINGLE_CHOICE", "MULTIPLE_CHOICE", "RANKING", "RATING", "TEXT"] as const;
 
@@ -132,13 +123,6 @@ export const inviteInputSchema = z
   })
   .refine((v) => !!v.email !== !!v.groupId, { message: "Navedite ili email korisnika ili grupu." });
 
-/* ------------------------------ Glasanje ------------------------------ */
-
-/**
- * Jedan odgovor na pitanje. Koje polje se koristi zavisi od tipa pitanja:
- *  SINGLE_CHOICE → optionId, MULTIPLE_CHOICE → optionIds,
- *  RANKING → optionIds (redosled = rang), RATING → value, TEXT → text
- */
 export const answerInputSchema = z.object({
   questionId: z.uuid(),
   optionId: z.uuid().optional(),
@@ -153,8 +137,6 @@ export const voteInputSchema = z.object({
 
 export type VoteInput = z.infer<typeof voteInputSchema>;
 
-/* ------------------------------ Grupe ------------------------------ */
-
 export const groupInputSchema = z.object({
   name: z.string().trim().min(2, "Naziv mora imati najmanje 2 znaka.").max(120),
   description: z.string().trim().max(1000).optional().nullable(),
@@ -163,8 +145,6 @@ export const groupInputSchema = z.object({
 export const addMemberSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email("Unesite ispravnu email adresu.")),
 });
-
-/* ------------------------------ Liste ------------------------------ */
 
 export const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),

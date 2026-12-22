@@ -7,13 +7,6 @@ import { parseQuery, route } from "@/lib/http";
 import { pollListColumns, publishedFilter, statusFilter, toPollSummary } from "@/lib/polls";
 import { requireUser } from "@/lib/session";
 
-/**
- * GET /api/polls/available: ankete relevantne za prijavljenog korisnika ("Moja glasanja"):
- *  - ograničene ankete na koje je pozvan (direktno ili preko grupe)
- *  - javne ankete u kojima je već glasao
- *  - javne ankete koje su u toku ili zakazane
- * Query: tab = active | upcoming | closed | all
- */
 export const GET = route(async (req) => {
   const user = await requireUser(req);
   const { tab } = parseQuery(

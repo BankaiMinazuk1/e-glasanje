@@ -1,4 +1,3 @@
-# CI: na svaki push i pull request proverava lint, tipove, migracije i build.
 name: CI
 
 on:

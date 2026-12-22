@@ -8,7 +8,6 @@ import { requireUser } from "@/lib/session";
 import { toUserDto } from "@/lib/users";
 import { updateProfileSchema } from "@/lib/validation";
 
-/** PATCH /api/users/me: izmena imena i prezimena. */
 export const PATCH = route(async (req) => {
   const me = await requireUser(req);
   const body = await parseBody(req, updateProfileSchema);

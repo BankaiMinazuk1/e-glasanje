@@ -6,13 +6,8 @@ import type { PollResultsDto, QuestionResultDto } from "@/shared/types";
 import { Badge, Card, EmptyState } from "@/components/ui";
 import { QUESTION_TYPE_LABEL, formatDateTime, pluralGlas } from "@/lib/format";
 
-/** Paleta za grafikone (dobro se razlikuju i na svetloj pozadini). */
 const COLORS = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6", "#f97316"];
 
-/**
- * Prikaz rezultata ankete: za svako pitanje grafikon prema tipu pitanja.
- * Komponenta samo prikazuje podatke, a odakle stižu (API ili SSE) odlučuje roditelj.
- */
 export function ResultsView({ results, live }: { results: PollResultsDto; live?: boolean }) {
   return (
     <div className="space-y-6">

@@ -1,5 +1,3 @@
-# PostgreSQL baza u Docker kontejneru (alternativa lokalnoj instalaciji).
-# Pokretanje: docker compose up -d
 services:
   db:
     image: postgres:17

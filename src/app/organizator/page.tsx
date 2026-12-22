@@ -13,7 +13,6 @@ import { TYPE_LABEL, pluralGlas } from "@/lib/format";
 
 type Filter = "" | PollStatus;
 
-/** Kontrolna tabla organizatora: sve njegove ankete sa statusima i brzim pristupom. */
 function OrganizerContent() {
   const [result, setResult] = useState<{ key: string; items: PollSummaryDto[] } | null>(null);
   const [all, setAll] = useState<PollSummaryDto[]>([]);
@@ -32,7 +31,6 @@ function OrganizerContent() {
       .then((d) => setResult({ key: requestKey, items: d.items }))
       .catch(() => setResult({ key: requestKey, items: [] }));
   }, [requestKey]);
-  // null = učitavanje (odgovor za trenutni filter još nije stigao)
   const items = result?.key === requestKey ? result.items : null;
 
   const count = (s: PollStatus) => all.filter((p) => p.status === s).length;

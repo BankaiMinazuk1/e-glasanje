@@ -11,7 +11,6 @@ import { useToast } from "@/components/providers/ToastProvider";
 import { Button, Card, EmptyState, Input, Modal, PageHeader, PageLoader, Textarea } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 
-/** Lista grupa: organizator vidi svoje, administrator sve. */
 function GroupsContent() {
   const { user } = useAuth();
   const toast = useToast();

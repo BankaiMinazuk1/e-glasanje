@@ -11,7 +11,6 @@ import { Button, Card, ConfirmDialog, PageHeader, Pagination } from "@/component
 import { useDebounce } from "@/hooks/useDebounce";
 import { TYPE_LABEL, formatDate, pluralGlas } from "@/lib/format";
 
-/** Moderacija: sve ankete u sistemu, prinudno zatvaranje i brisanje. */
 export default function AdminPollsPage() {
   const toast = useToast();
   const [q, setQ] = useState("");
@@ -24,7 +23,6 @@ export default function AdminPollsPage() {
   const load = useCallback(() => {
     api.get<Paginated<PollSummaryDto>>(`/api/admin/polls${qs({ q: debouncedQ, status, page, pageSize: 15 })}`).then(setData);
   }, [debouncedQ, status, page]);
-  // vraćanje na prvu stranu pri promeni filtera (podešavanje state-a tokom rendera, bez efekta)
   const filterKey = [debouncedQ, status].join("|");
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (prevFilterKey !== filterKey) {

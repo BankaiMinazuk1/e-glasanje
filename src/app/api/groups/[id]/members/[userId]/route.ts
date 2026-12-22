@@ -9,7 +9,6 @@ import { requireUser } from "@/lib/session";
 
 type Params = { params: Promise<{ id: string; userId: string }> };
 
-/** DELETE /api/groups/:id/members/:userId: uklanjanje člana iz grupe. */
 export const DELETE = route<Params>(async (req, { params }) => {
   const { id, userId } = await params;
   assertUuid(id, "Grupa");

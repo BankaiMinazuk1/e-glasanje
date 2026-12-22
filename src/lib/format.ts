@@ -7,7 +7,6 @@ import type {
   UserRole,
 } from "@/shared/types";
 
-/** Oznake na srpskom za vrednosti iz baze (enum-e). */
 export const ROLE_LABEL: Record<UserRole, string> = {
   VOTER: "Glasač",
   ORGANIZER: "Organizator",
@@ -62,7 +61,6 @@ export function formatDate(iso: string | Date) {
   return new Date(iso).toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" });
 }
 
-/** "za 2 dana", "pre 3 sata"... */
 export function formatRelative(iso: string | Date) {
   const diff = new Date(iso).getTime() - Date.now();
   const rtf = new Intl.RelativeTimeFormat(LOCALE, { numeric: "auto" });
@@ -73,7 +71,6 @@ export function formatRelative(iso: string | Date) {
   return rtf.format(Math.round(diff / day), "day");
 }
 
-/** Pretvara ISO datum u vrednost za <input type="datetime-local"> (lokalno vreme). */
 export function toLocalInput(iso: string | Date) {
   const d = new Date(iso);
   const pad = (n: number) => String(n).padStart(2, "0");

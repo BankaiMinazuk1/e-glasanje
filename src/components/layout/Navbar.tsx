@@ -31,10 +31,6 @@ export function Logo() {
   );
 }
 
-/**
- * Navigacioni meni. Prikazuje stavke prema ulozi korisnika, a ime i padajući
- * meni prijavljenog korisnika ili dugmad za prijavu i registraciju.
- */
 export function Navbar() {
   const { user, loading, logout } = useAuth();
   const toast = useToast();
@@ -44,7 +40,6 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // zatvaranje padajućeg menija klikom van njega
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
@@ -53,7 +48,6 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  // zatvaranje menija pri promeni stranice
   const [prevPath, setPrevPath] = useState(pathname);
   if (prevPath !== pathname) {
     setPrevPath(pathname);

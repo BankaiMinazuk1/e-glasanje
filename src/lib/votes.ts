@@ -11,18 +11,6 @@ import { publishPollEvent } from "./realtime";
 
 type AnswerRow = typeof answers.$inferInsert;
 
-/**
- * Predaja glasa: srce aplikacije.
- *
- * Koraci:
- *  1. provera prava (prijava, pristup, rok, da li je već glasao)
- *  2. provera svakog odgovora prema tipu pitanja
- *  3. JEDNA TRANSAKCIJA: upis učešća + listića + odgovora
- *     - jedinstveni ključ (poll_id, user_id) u "participations" sprečava drugi glas,
- *       čak i ako dva zahteva stignu u istoj milisekundi
- *     - kod anonimne ankete listić nema voter_id ni vreme, pa se ne može povezati sa korisnikom
- *  4. posle uspeha: novi rezultati se šalju svima koji prate anketu
- */
 export async function castVote(pollId: string, user: SessionUser, input: VoteInput) {
   const poll = await db.query.polls.findFirst({
     where: eq(polls.id, pollId),
@@ -35,13 +23,11 @@ export async function castVote(pollId: string, user: SessionUser, input: VoteInp
   });
   if (!poll) throw notFound("Anketa ne postoji.");
 
-  // --- 1. prava ---
   const access = await getPollAccess(poll, user);
   if (!access.canView) throw notFound("Anketa ne postoji.");
   if (access.hasVoted) throw conflict("Već ste glasali u ovoj anketi.");
   if (!access.canVote) throw forbidden(access.voteBlockedReason ?? "Ne možete da glasate.");
 
-  // --- 2. validacija odgovora ---
   const byQuestion = new Map(input.answers.map((a) => [a.questionId, a]));
   for (const a of input.answers) {
     if (!poll.questions.some((q) => q.id === a.questionId)) {
@@ -95,7 +81,6 @@ export async function castVote(pollId: string, user: SessionUser, input: VoteInp
           if (q.isRequired) fail("Poređajte opcije.");
           break;
         }
-        // rangiranje mora sadržati SVE opcije tačno jednom
         if (order.length !== optionIds.size || new Set(order).size !== order.length || order.some((id) => !optionIds.has(id))) {
           fail("Rangiranje mora sadržati sve opcije tačno jednom.");
           break;
@@ -138,11 +123,9 @@ export async function castVote(pollId: string, user: SessionUser, input: VoteInp
     throw badRequest("Proverite odgovore.", fieldErrors);
   }
 
-  // --- 3. transakcija ---
   const now = new Date();
   try {
     await db.transaction(async (tx) => {
-      // ponovna provera roka unutar transakcije (glas koji stigne tačno na isteku se odbija)
       if (effectiveStatus(poll, new Date()) !== "ACTIVE") throw forbidden("Glasanje je završeno.");
 
       await tx.insert(participations).values({ pollId: poll.id, userId: user.id, votedAt: now });
@@ -170,7 +153,6 @@ export async function castVote(pollId: string, user: SessionUser, input: VoteInp
     throw err;
   }
 
-  // --- 4. rezultati u realnom vremenu ---
   const results = await computeResults(poll.id);
   publishPollEvent({ type: "results", pollId: poll.id, status: results.status, results });
 

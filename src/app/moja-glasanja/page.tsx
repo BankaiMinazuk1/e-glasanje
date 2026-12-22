@@ -11,7 +11,6 @@ import { EmptyState, LinkButton, PageHeader, StatCard, Tabs } from "@/components
 
 type Tab = "todo" | "active" | "upcoming" | "closed";
 
-/** Kontrolna tabla glasača: ankete u kojima može da glasa i istorija učešća. */
 function MyVotesContent() {
   const { user } = useAuth();
   const [items, setItems] = useState<PollSummaryDto[] | null>(null);

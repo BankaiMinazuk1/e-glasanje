@@ -8,7 +8,6 @@ import { toUserDto } from "@/lib/users";
 import { paginationSchema } from "@/lib/validation";
 import { z } from "zod";
 
-/** GET /api/admin/users: lista korisnika sa pretragom, filterom uloge i straničenjem. */
 export const GET = route(async (req) => {
   await requireUser(req, ["ADMIN"]);
   const query = parseQuery(

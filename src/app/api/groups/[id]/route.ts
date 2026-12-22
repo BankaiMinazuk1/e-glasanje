@@ -10,7 +10,6 @@ import type { IdParams } from "@/lib/users";
 import { groupInputSchema } from "@/lib/validation";
 import type { GroupDetailDto } from "@/shared/types";
 
-/** GET /api/groups/:id: grupa sa članovima. */
 export const GET = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Grupa");
@@ -43,7 +42,6 @@ export const GET = route<IdParams>(async (req, { params }) => {
   return NextResponse.json(body);
 });
 
-/** PUT /api/groups/:id: izmena naziva i opisa. */
 export const PUT = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Grupa");
@@ -55,7 +53,6 @@ export const PUT = route<IdParams>(async (req, { params }) => {
   return NextResponse.json({ id });
 });
 
-/** DELETE /api/groups/:id: brisanje grupe (kaskadno se brišu članstva i pozivi te grupe). */
 export const DELETE = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Grupa");

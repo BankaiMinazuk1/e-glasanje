@@ -3,7 +3,6 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { RiCheckboxCircleFill, RiErrorWarningFill, RiInformationFill } from "@remixicon/react";
 
-/** Kratka obaveštenja ("toast") u donjem desnom uglu, npr. "Anketa je objavljena". */
 type ToastType = "success" | "error" | "info";
 type Toast = { id: number; type: ToastType; message: string };
 

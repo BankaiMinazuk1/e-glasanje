@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server";
 import { ZodError, type ZodType } from "zod";
 
-/**
- * Greška sa HTTP statusom. Baca se bilo gde u servisima, a centralni
- * omotač `route()` je pretvara u JSON odgovor odgovarajućeg statusa.
- */
 export class HttpError extends Error {
   constructor(
     public status: number,
@@ -29,7 +25,6 @@ export function errorResponse(status: number, code: string, message: string, det
   return NextResponse.json({ error: { code, message, ...(details ? { details } : {}) } }, { status });
 }
 
-/** Pretvara Zod grešku u listu { polje: poruka } koju forma na frontendu može da prikaže. */
 function zodDetails(err: ZodError) {
   const fields: Record<string, string> = {};
   for (const issue of err.issues) {
@@ -41,10 +36,6 @@ function zodDetails(err: ZodError) {
 
 type Handler<C> = (req: Request, ctx: C) => Promise<Response>;
 
-/**
- * Omotač za svaki Route Handler: hvata greške na jednom mestu i vraća
- * dosledan oblik odgovora { error: { code, message, details? } }.
- */
 export function route<C = unknown>(handler: Handler<C>): Handler<C> {
   return async (req, ctx) => {
     try {
@@ -62,7 +53,6 @@ export function route<C = unknown>(handler: Handler<C>): Handler<C> {
   };
 }
 
-/** Čita i validira JSON telo zahteva Zod šemom. */
 export async function parseBody<T>(req: Request, schema: ZodType<T>): Promise<T> {
   let json: unknown;
   try {
@@ -73,20 +63,17 @@ export async function parseBody<T>(req: Request, schema: ZodType<T>): Promise<T>
   return schema.parse(json);
 }
 
-/** Čita i validira query parametre (?page=1&q=...) Zod šemom. */
 export function parseQuery<T>(req: Request, schema: ZodType<T>): T {
   const params = Object.fromEntries(new URL(req.url).searchParams.entries());
   return schema.parse(params);
 }
 
-/** Validira UUID iz putanje (/api/polls/[id]) da bi se izbegla greška baze za neispravan format. */
 export function assertUuid(id: string, what = "Resurs") {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
     throw notFound(`${what} ne postoji.`);
   }
 }
 
-/** Da li je greška iz PostgreSQL-a kršenje jedinstvenog ograničenja (kod 23505). */
 export function isUniqueViolation(err: unknown): boolean {
   const e = err as { code?: string; cause?: { code?: string } };
   return e?.code === "23505" || e?.cause?.code === "23505";

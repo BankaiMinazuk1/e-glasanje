@@ -1,11 +1,5 @@
 "use client";
 
-/**
- * Osnovne UI komponente (mali "dizajn sistem").
- * Sve su stilizovane Tailwind klasama i koriste se kroz celu aplikaciju,
- * pa interfejs izgleda dosledno.
- */
-
 import Link from "next/link";
 import { useEffect, useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { RiCloseLine, RiLoader4Line } from "@remixicon/react";
@@ -13,8 +7,6 @@ import { RiCloseLine, RiLoader4Line } from "@remixicon/react";
 export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
-
-/* ------------------------------- Button ------------------------------- */
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "outline";
 type Size = "sm" | "md" | "lg";
@@ -77,8 +69,6 @@ export function LinkButton({
     </Link>
   );
 }
-
-/* ------------------------------- Forme ------------------------------- */
 
 const inputCls =
   "block w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-slate-900 ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500";
@@ -217,8 +207,6 @@ export function Switch({
   );
 }
 
-/* ------------------------------- Prikaz ------------------------------- */
-
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80", className)}>{children}</div>;
 }
@@ -319,8 +307,6 @@ export function StatCard({ label, value, icon, hint }: { label: string; value: R
   );
 }
 
-/* ------------------------------- Modal ------------------------------- */
-
 export function Modal({
   open,
   onClose,
@@ -334,7 +320,6 @@ export function Modal({
   children: ReactNode;
   footer?: ReactNode;
 }) {
-  // zatvaranje na Escape
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -399,8 +384,6 @@ export function ConfirmDialog({
     </Modal>
   );
 }
-
-/* ------------------------------- Ostalo ------------------------------- */
 
 export function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (p: number) => void }) {
   if (totalPages <= 1) return null;

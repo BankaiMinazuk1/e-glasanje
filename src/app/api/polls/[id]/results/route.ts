@@ -5,7 +5,6 @@ import { computeResults } from "@/lib/results";
 import { getSessionUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 
-/** GET /api/polls/:id/results: zbirni rezultati, ako ih korisnik po pravilima ankete sme da vidi. */
 export const GET = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

@@ -5,7 +5,6 @@ import { route } from "@/lib/http";
 import { requireUser } from "@/lib/session";
 import type { AdminStatsDto } from "@/shared/types";
 
-/** GET /api/admin/stats: statistika za administratorsku kontrolnu tablu. */
 export const GET = route(async (req) => {
   await requireUser(req, ["ADMIN"]);
 
@@ -19,7 +18,6 @@ export const GET = route(async (req) => {
            count(*) FILTER (WHERE is_blocked)::int AS blocked
     FROM users`);
 
-  // status ankete računamo iz vremena, isto kao effectiveStatus()
   const p = await db.execute<{
     total: number; draft: number; scheduled: number; active: number; closed: number; archived: number;
   }>(sql`
@@ -36,7 +34,6 @@ export const GET = route(async (req) => {
            count(*) FILTER (WHERE voted_at > now() - interval '7 days')::int AS last7
     FROM participations`);
 
-  // aktivnost u poslednjih 14 dana (generate_series pravi red za svaki dan, i kad nema podataka)
   const activity = await db.execute<{ date: string; votes: number; new_users: number }>(sql`
     SELECT to_char(d.day, 'YYYY-MM-DD') AS date,
            (SELECT count(*)::int FROM participations pa WHERE pa.voted_at::date = d.day) AS votes,

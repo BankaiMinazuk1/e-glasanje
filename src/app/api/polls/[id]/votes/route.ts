@@ -6,7 +6,6 @@ import type { IdParams } from "@/lib/users";
 import { voteInputSchema } from "@/lib/validation";
 import { castVote } from "@/lib/votes";
 
-/** POST /api/polls/:id/votes: predaja glasa (svi odgovori odjednom). Cela logika je u lib/votes.ts. */
 export const POST = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

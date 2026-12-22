@@ -11,7 +11,6 @@ import { Card, PageHeader, PageLoader, StatCard } from "@/components/ui";
 const STATUS_COLORS = { draft: "#94a3b8", scheduled: "#0ea5e9", active: "#10b981", closed: "#4f46e5", archived: "#f59e0b" };
 const STATUS_NAMES = { draft: "Nacrti", scheduled: "Zakazane", active: "U toku", closed: "Završene", archived: "Arhivirane" };
 
-/** Administratorska kontrolna tabla: statistika sistema i aktivnost. */
 export default function AdminDashboard() {
   const [stats, setStats] = useState<AdminStatsDto | null>(null);
 

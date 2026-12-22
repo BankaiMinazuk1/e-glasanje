@@ -7,15 +7,9 @@ import { ApiError, api } from "@/lib/api-client";
 import { Button, Card, ConfirmDialog, ErrorBox, cn } from "@/components/ui";
 import { QUESTION_TYPE_LABEL } from "@/lib/format";
 
-/** Odgovor u formi pre slanja; oblik odgovara voteInputSchema na serveru. */
 type Answer = { optionId?: string; optionIds?: string[]; value?: number; text?: string };
 
-/**
- * Forma za glasanje. Za svaki tip pitanja prikazuje odgovarajuću kontrolu,
- * proverava obavezna pitanja pre slanja i traži potvrdu (glas je konačan).
- */
 export function VoteForm({ poll, onVoted }: { poll: PollDetailDto; onVoted: () => void }) {
-  // početno stanje: rangiranje kreće od redosleda koji je zadao organizator
   const [answers, setAnswers] = useState<Record<string, Answer>>(() =>
     Object.fromEntries(
       poll.questions
@@ -34,7 +28,6 @@ export function VoteForm({ poll, onVoted }: { poll: PollDetailDto; onVoted: () =
     setErrors((prev) => ({ ...prev, [qid]: "" }));
   };
 
-  /** Provera na klijentu (iste provere radi i server). */
   function validate() {
     const errs: Record<string, string> = {};
     for (const q of poll.questions) {
@@ -68,7 +61,6 @@ export function VoteForm({ poll, onVoted }: { poll: PollDetailDto; onVoted: () =
         .map((q) => {
           const a = answers[q.id];
           if (!a) return null;
-          // neobavezno rangiranje koje korisnik nije dirao ne šaljemo
           if (q.type === "RANKING" && !q.isRequired && !touchedRanking[q.id]) return null;
           return { questionId: q.id, ...a };
         })

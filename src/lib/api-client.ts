@@ -1,11 +1,3 @@
-/**
- * Klijent za naš REST API (koristi se u React komponentama).
- * Tanak omotač oko fetch-a koji:
- *  - šalje i prima JSON
- *  - šalje kolačić sa JWT tokenom (credentials: "same-origin")
- *  - pretvara odgovor sa greškom u ApiError sa porukom sa servera
- */
-
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -49,7 +41,6 @@ export const api = {
   delete: <T>(url: string) => request<T>("DELETE", url),
 };
 
-/** Pravi query string od objekta, preskačući prazne vrednosti. */
 export function qs(params: Record<string, string | number | undefined | null>) {
   const s = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
