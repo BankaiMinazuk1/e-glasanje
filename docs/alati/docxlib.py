@@ -161,6 +161,40 @@ class Doc:
                 f'<w:t xml:space="preserve">{escape(line) if line else " "}</w:t></w:r></w:p>'
             )
 
+    def src(self, path, ranges, hl=(), title=None):
+        """Isečak pravog fajla sa brojevima linija; linije iz `hl` su žuto obeležene.
+        ranges: lista parova (od, do), 1-based, uključivo; između delova ide red "…"."""
+        with io.open(path, encoding="utf-8") as f:
+            lines = f.read().split("\n")
+        hl = set(hl)
+        if title:
+            self.body.append(
+                f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="40"/></w:pPr>'
+                f'<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:b/><w:sz w:val="18"/><w:color w:val="4338CA"/>{_lang()}</w:rPr><w:t xml:space="preserve">{escape(title)}</w:t></w:r></w:p>'
+            )
+        items = []
+        for k, (a, b) in enumerate(ranges):
+            if k:
+                items.append((None, "…"))
+            for n in range(a, b + 1):
+                items.append((n, lines[n - 1].rstrip("\r")))
+        for i, (n, text) in enumerate(items):
+            last = i == len(items) - 1
+            spacing = '<w:spacing w:before="0" w:after="{}" w:line="240" w:lineRule="auto"/>'.format(160 if last else 0)
+            keep = "" if last else "<w:keepNext/><w:keepLines/>"
+            fill = "FEF08A" if n in hl else "F1F5F9"
+            num = "" if n is None else str(n)
+            rpr = '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/><w:sz w:val="16"/><w:szCs w:val="16"/><w:lang w:val="en-US"/>'
+            self.body.append(
+                f'<w:p><w:pPr>{keep}{spacing}<w:shd w:val="clear" w:color="auto" w:fill="{fill}"/><w:ind w:left="120" w:right="120"/></w:pPr>'
+                f'<w:r><w:rPr>{rpr}<w:color w:val="94A3B8"/></w:rPr><w:t xml:space="preserve">{num.rjust(4)}  </w:t></w:r>'
+                f'<w:r><w:rPr>{rpr}</w:rPr><w:t xml:space="preserve">{escape(text) if text else " "}</w:t></w:r></w:p>'
+            )
+
+    def note(self, title, text):
+        """Istaknut okvir (npr. "Zapamtite")."""
+        self.table([title], [[text]], [100], header_fill="FEF3C7")
+
     def caption(self, kind, text):
         if kind == "Slika":
             self.fig += 1
