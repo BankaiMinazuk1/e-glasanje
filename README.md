@@ -78,4 +78,3 @@ src/
 └── shared/         DTO tipovi zajednički za klijent i server
 ```
 
-Detaljan plan je u [docs/PROJEKTNI-PLAN.md](docs/PROJEKTNI-PLAN.md).
