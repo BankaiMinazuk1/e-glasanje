@@ -7,7 +7,6 @@ import { loadViewablePoll } from "@/lib/polls";
 import { requireUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 
-/** GET /api/polls/:id/my-participation: da li je prijavljeni korisnik glasao i kada. */
 export const GET = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

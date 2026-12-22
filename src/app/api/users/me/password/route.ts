@@ -9,7 +9,6 @@ import { rateLimit } from "@/lib/rate-limit";
 import { requireUser } from "@/lib/session";
 import { changePasswordSchema } from "@/lib/validation";
 
-/** PATCH /api/users/me/password: promena lozinke (traži i trenutnu lozinku). */
 export const PATCH = route(async (req) => {
   rateLimit(req, "password", 10, 60_000);
   const me = await requireUser(req);

@@ -32,7 +32,6 @@ def koraci(naslov, items, vidite=None):
         d.p(f"**Šta treba da vidite:** {vidite}")
 
 
-# =====================================================================
 d.h1("Pre početka")
 d.p(
     "Ovo uputstvo vas vodi kroz celu aplikaciju, ulogu po ulogu. Svaki deo ima korake koje pratite redom i opis šta "
@@ -81,7 +80,6 @@ d.table(
     font_sz=18,
 )
 
-# =====================================================================
 d.h1("Gost (bez prijave)")
 d.p("Gost je posetilac koji nije prijavljen. Može da razgleda javne ankete, ali ne može da glasa.")
 koraci(
@@ -126,7 +124,6 @@ koraci(
 )
 slika("03-prijava", "Prijava")
 
-# =====================================================================
 d.h1("Glasač")
 d.p("Prijavite se kao **tamara@glasaj.rs** (Lozinka123). Tamara još nigde nije glasala i članica je grupe parlament.")
 koraci(
@@ -202,7 +199,6 @@ koraci(
 )
 slika("05-gost-ograniceno", "Ograničena anketa za korisnika koji nije pozvan")
 
-# =====================================================================
 d.h1("Organizator")
 d.p("Prijavite se kao **ana@glasaj.rs** (Lozinka123).")
 koraci(
@@ -320,7 +316,6 @@ koraci(
     ],
 )
 
-# =====================================================================
 d.h1("Administrator")
 d.p("Prijavite se kao **admin@glasaj.rs** (Lozinka123) i u meniju kliknite **Administracija**.")
 koraci(
@@ -362,7 +357,6 @@ koraci(
 )
 slika("26-admin-log", "Revizioni log")
 
-# =====================================================================
 d.h1("Provera pravila (kontrolna lista)")
 d.p("Ovo su najvažnija pravila aplikacije. Označite svako kad ga isprobate.")
 d.table(
@@ -385,7 +379,6 @@ d.table(
     font_sz=18,
 )
 
-# =====================================================================
 d.h1("Scenario za odbranu (10 minuta)")
 d.p(
     "Predlog redosleda demonstracije koji pokazuje sve zahteve. Pre odbrane: `npm run db:reset`, `npm run dev`, dva "
@@ -407,7 +400,6 @@ d.table(
 )
 d.p("Dok traje demonstracija, anketa sa rokom od 3 minuta se sama zatvori, što pokazuje i vremensko ograničenje.")
 
-# =====================================================================
 d.h1("Česti problemi")
 d.table(
     ["Problem", "Rešenje"],

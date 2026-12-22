@@ -21,9 +21,6 @@ def title_page(xml):
     return xml.replace("Tema seminarskog rada", "Platforma za e-glasanje i ankete: dokument za učenje")
 
 
-# =====================================================================
-# 0. UVOD
-# =====================================================================
 d.h1("Kako koristiti ovaj dokument")
 d.p(
     "Ovaj dokument je namenjen članovima tima. Cilj mu je da svako od nas razume **ceo kod**, a ne samo deo koji je "
@@ -82,9 +79,6 @@ d.table(
     [32, 68],
 )
 
-# =====================================================================
-# 1. PREGLED
-# =====================================================================
 d.h1("Pregled sistema")
 d.p(
     "**Glasaj** je veb aplikacija za elektronsko glasanje i ankete. Organizator pravi anketu (pitanja više tipova), bira ko "
@@ -159,9 +153,6 @@ d.p(
     "putanje (parametar). Iz `route.ts` se izvoze funkcije nazvane po HTTP metodama: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`."
 )
 
-# =====================================================================
-# 2. POJMOVNIK
-# =====================================================================
 d.h1("Rečnik pojmova")
 d.p("Pojmovi su grupisani po oblastima. Uz svaki je navedeno gde se koristi u našem projektu.")
 
@@ -269,9 +260,6 @@ for group, items in GLOSS:
     d.h2(group)
     d.table(["Pojam", "Objašnjenje"], [[t, e] for t, e in items], [22, 78], font_sz=19)
 
-# =====================================================================
-# 3. BAZA PODATAKA
-# =====================================================================
 d.h1("Baza podataka")
 d.p(
     "Šema baze je opisana u TypeScript-u u fajlu `src/db/schema.ts`. Iz nje drizzle-kit pravi SQL migraciju "
@@ -452,9 +440,6 @@ d.p(
     "aplikacija (participation + ballot + answers). `--reset` prvo izvrši `TRUNCATE` svih tabela."
 )
 
-# =====================================================================
-# 4. BACKEND INFRASTRUKTURA
-# =====================================================================
 d.h1("Backend: infrastruktura")
 d.p(
     "Ovo su fajlovi u `src/lib` koje koriste sve API rute. Kada se razume ovih nekoliko fajlova, svaka ruta se čita za minut."
@@ -625,9 +610,6 @@ d.p(
     "zbog `setInterval`)."
 )
 
-# =====================================================================
-# 5. DOMENSKA LOGIKA
-# =====================================================================
 d.h1("Backend: pravila poslovanja")
 d.h2("src/lib/validation.ts: Zod šeme")
 d.p(
@@ -926,9 +908,6 @@ d.bullets(
     ]
 )
 
-# =====================================================================
-# 6. REST API
-# =====================================================================
 d.h1("REST API: sve rute")
 d.p(
     "Sve rute vraćaju JSON. Greške imaju oblik `{ \"error\": { \"code\", \"message\", \"details\"? } }`. Kolona "
@@ -1057,9 +1036,6 @@ d.p(
     "vraćaju jer ih nije ni moguće povezati."
 )
 
-# =====================================================================
-# 7. FRONTEND
-# =====================================================================
 d.h1("Frontend")
 d.h2("Layout i provajderi")
 d.p(
@@ -1246,9 +1222,6 @@ if (prevFilterKey !== filterKey) {   // tokom renderovanja, ne u efektu
     title="Reset stranice pri promeni filtera (ankete/page.tsx)",
 )
 
-# =====================================================================
-# 8. TOKOVI
-# =====================================================================
 d.h1("Ključni tokovi korak po korak")
 d.h2("Registracija i prijava")
 d.numbered(
@@ -1303,9 +1276,6 @@ d.bullets(
     ]
 )
 
-# =====================================================================
-# 9. BEZBEDNOST
-# =====================================================================
 d.h1("Bezbednost")
 d.table(
     ["Pretnja", "Odbrana u našem kodu"],
@@ -1341,9 +1311,6 @@ d.p(
     "korisnik–listić ne postoji. Može da vidi samo da je korisnik glasao i kada (iz participations)."
 )
 
-# =====================================================================
-# 10. GIT, CI, DOCKER
-# =====================================================================
 d.h1("Git, CI i Docker")
 d.h2("Git")
 d.p(
@@ -1376,9 +1343,6 @@ d.p(
     "`docker compose down` (bez `-v` podaci ostaju)."
 )
 
-# =====================================================================
-# 11. PROŠIRENJA
-# =====================================================================
 d.h1("Kako proširiti aplikaciju")
 d.h2("Primer: novi tip pitanja (npr. DA/NE)")
 d.numbered(
@@ -1404,9 +1368,6 @@ d.bullets(
     ]
 )
 
-# =====================================================================
-# 12. PITANJA ZA ODBRANU
-# =====================================================================
 d.h1("Pitanja za odbranu sa odgovorima")
 QA = [
     ("Arhitektura i tehnologije", [
@@ -1566,9 +1527,6 @@ for group, items in QA:
         d.p(f"**{n}. {q}**", keep_next=True)
         d.p(a)
 
-# =====================================================================
-# 13. OGRANIČENJA
-# =====================================================================
 d.h1("Poznata ograničenja")
 d.p("Dobro je znati ih unapred i reći ih iskreno ako se pitaju:")
 d.bullets(

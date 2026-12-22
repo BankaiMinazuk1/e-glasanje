@@ -6,7 +6,6 @@ import { users } from "@/db/schema";
 import { parseQuery, route } from "@/lib/http";
 import { requireUser } from "@/lib/session";
 
-/** GET /api/users/search?q=: pretraga korisnika (za pozivanje u anketu i dodavanje u grupu). */
 export const GET = route(async (req) => {
   await requireUser(req, ["ORGANIZER", "ADMIN"]);
   const { q } = parseQuery(req, z.object({ q: z.string().trim().min(2).max(100) }));

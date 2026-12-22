@@ -45,7 +45,6 @@ def zahtev(naslov, trazi, kako, fajlovi, demo, pitanja, kod=None, kod_naslov=Non
         d.p(f"O: {a}")
 
 
-# =====================================================================
 d.h1("Uvod")
 d.p(
     "Ova skripta je skraćena verzija \"Dokumenta za učenje\", organizovana **po zahtevima projekta**. Za svaki zahtev "
@@ -86,7 +85,6 @@ d.table(
     [6, 44, 50],
 )
 
-# =====================================================================
 d.h1("Zahtevi teme")
 
 zahtev(
@@ -302,7 +300,6 @@ zahtev(
     kod_naslov="src/lib/polls.ts",
 )
 
-# =====================================================================
 d.h1("Opšti zahtevi projekta")
 
 zahtev(

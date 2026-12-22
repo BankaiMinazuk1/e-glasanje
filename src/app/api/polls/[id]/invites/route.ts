@@ -10,7 +10,6 @@ import type { IdParams } from "@/lib/users";
 import { inviteInputSchema } from "@/lib/validation";
 import type { InviteDto } from "@/shared/types";
 
-/** GET /api/polls/:id/invites: lista pozvanih korisnika i grupa. */
 export const GET = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");
@@ -44,7 +43,6 @@ export const GET = route<IdParams>(async (req, { params }) => {
   return NextResponse.json({ items });
 });
 
-/** POST /api/polls/:id/invites: poziva korisnika (po emailu) ili celu grupu. */
 export const POST = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

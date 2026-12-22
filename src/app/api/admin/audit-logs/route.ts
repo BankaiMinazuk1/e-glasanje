@@ -8,7 +8,6 @@ import { requireUser } from "@/lib/session";
 import { paginationSchema } from "@/lib/validation";
 import type { AuditLogDto } from "@/shared/types";
 
-/** GET /api/admin/audit-logs: revizioni log sa filterom po radnji i straničenjem. */
 export const GET = route(async (req) => {
   await requireUser(req, ["ADMIN"]);
   const query = parseQuery(

@@ -21,9 +21,6 @@ def title_page(xml):
     return xml.replace("Tema seminarskog rada", "Platforma za e-glasanje i ankete")
 
 
-# =====================================================================
-# 1. KORISNIČKI ZAHTEV
-# =====================================================================
 d.h1("Korisnički zahtev")
 d.h2("Verbalni opis za izabranu temu")
 
@@ -183,9 +180,6 @@ d.table(
     font_sz=19,
 )
 
-# =====================================================================
-# 2. OPIS SISTEMA
-# =====================================================================
 d.h1("Opis sistema")
 d.h2("Opis slučajeva korišćenja (Use Case opis)")
 d.p("Na sledećim dijagramima prikazani su slučajevi korišćenja za svaki tip korisnika. Organizator nasleđuje sve slučajeve korišćenja glasača, a administrator sve slučajeve organizatora (generalizacija aktera).")
@@ -380,9 +374,6 @@ d.bullets(
     ]
 )
 
-# =====================================================================
-# 3. TEHNOLOGIJE
-# =====================================================================
 d.h1("Predlog tehnologija koje će biti korišćene")
 d.p(
     "Izabran je isti stek kao u skripti predmeta: Next.js full-stack veb okvir sa Drizzle ORM-om i PostgreSQL bazom. Prednost je jedan "
@@ -435,9 +426,6 @@ d.bullets(
     ]
 )
 
-# =====================================================================
-# 4. IMPLEMENTACIJA I UI
-# =====================================================================
 d.h1("Prikaz implementacije i korisničkog interfejsa")
 d.h2("Prikaz delova koda sa objašnjenjima")
 

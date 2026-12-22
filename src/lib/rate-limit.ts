@@ -1,10 +1,5 @@
 import { HttpError, getClientIp } from "./http";
 
-/**
- * Jednostavan "fixed window" rate limiter u memoriji servera.
- * Za svaki ključ (npr. "login:127.0.0.1") broji zahteve u prozoru od `windowMs`.
- * Dovoljan je za jednu instancu servera; za više instanci bi se koristio Redis.
- */
 type Bucket = { count: number; resetAt: number };
 const globalForRl = globalThis as unknown as { rlBuckets?: Map<string, Bucket> };
 const buckets = (globalForRl.rlBuckets ??= new Map<string, Bucket>());

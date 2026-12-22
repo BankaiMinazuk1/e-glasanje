@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-/*
- * Dizajn tokeni (Tailwind v4): definišemo sopstvenu paletu "brand"
- * i font. Klase poput bg-brand-600 ili text-brand-700 postaju dostupne svuda.
- */
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -28,13 +24,11 @@ body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }
 
-/* Fokus prsten za rad tastaturom (pristupačnost) */
 :focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
 
-/* Animacija za indikator "uživo" */
 @keyframes live-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.85); }
@@ -43,7 +37,6 @@ body {
   animation: live-pulse 1.6s ease-in-out infinite;
 }
 
-/* Blaga animacija pojavljivanja */
 @keyframes fade-in-up {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }

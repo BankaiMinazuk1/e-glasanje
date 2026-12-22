@@ -47,7 +47,6 @@ def clan(ime, indeks, oblast, uvod, komitovi, fajlovi, citaj, demo, pitanja):
         d.p(o)
 
 
-# =====================================================================
 d.h1("Kako koristiti ovu skriptu")
 d.p(
     "Na odbrani asistent obično pita svakog člana za deo koji je on radio, a ponekad i opšta pitanja o celoj aplikaciji. "
@@ -74,7 +73,6 @@ d.numbered(
     ]
 )
 
-# =====================================================================
 d.h1("Šta svi moraju da znaju")
 d.p("Ova pitanja mogu da dođu bilo kom članu, bez obzira ko je šta radio.")
 d.bullets(
@@ -96,7 +94,6 @@ d.bullets(
 d.p("Iz **Dokumenta za učenje** svi treba da pročitaju poglavlja: Pregled sistema, Rečnik pojmova (bar pojmove koje ne "
     "znate), Tok jednog API zahteva, Ključni tokovi korak po korak i Bezbednost.")
 
-# =====================================================================
 clan(
     "Aleksa Stojković", "2023/0273", "baza, prijava i administracija",
     "Tvoj deo je temelj aplikacije: postavka projekta, baza podataka i migracije, sve oko naloga (registracija, prijava, "
@@ -178,7 +175,6 @@ clan(
     ],
 )
 
-# =====================================================================
 clan(
     "Sergej Dokić", "2023/0173", "ankete, pozivi i grupe",
     "Tvoj deo je sve što radi organizator: pravljenje i izmena anketa, pravila ankete i njen status, objava, "
@@ -252,7 +248,6 @@ clan(
     ],
 )
 
-# =====================================================================
 clan(
     "Aleksa Ćirović", "2023/0469", "glasanje, rezultati i izgled",
     "Tvoj deo je ono što glasač vidi i radi: predaja glasa (jedan glas po korisniku, anonimnost), računanje rezultata, "
@@ -328,7 +323,6 @@ clan(
     ],
 )
 
-# =====================================================================
 d.h1("Ko odgovara na koju liniju zahteva predmeta")
 d.p("Kad asistent prolazi kroz zahteve, neka odgovara član čija je to oblast:")
 d.table(

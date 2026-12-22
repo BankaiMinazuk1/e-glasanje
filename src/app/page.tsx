@@ -62,7 +62,6 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-slate-50">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-200/50 via-violet-200/40 to-sky-200/40 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
@@ -94,7 +93,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* mali prikaz rezultata kao ilustracija */}
           <div className="mx-auto mt-16 max-w-3xl">
             <Card className="p-6 shadow-xl shadow-brand-900/5">
               <div className="mb-5 flex items-center justify-between">
@@ -126,7 +124,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FUNKCIONALNOSTI */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900">Sve što je potrebno za pošteno glasanje</h2>
@@ -145,7 +142,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* AKTIVNE ANKETE */}
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
           <div className="mb-8 flex items-end justify-between gap-4">
@@ -167,7 +163,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* KAKO RADI */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900">Kako funkcioniše</h2>
         <div className="mt-12 grid gap-8 md:grid-cols-3">

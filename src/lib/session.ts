@@ -13,7 +13,6 @@ export type SessionUser = {
   role: UserRole;
 };
 
-/** Izvlači token iz zahteva: prvo iz kolačića "auth" (pregledač), pa iz zaglavlja Authorization: Bearer (Postman, druge aplikacije). */
 export function readToken(req: Request): string | null {
   const cookieHeader = req.headers.get("cookie") ?? "";
   for (const part of cookieHeader.split(";")) {
@@ -25,11 +24,6 @@ export function readToken(req: Request): string | null {
   return null;
 }
 
-/**
- * Vraća prijavljenog korisnika ili null.
- * Pored provere potpisa tokena, korisnika uvek čitamo iz baze: tako odmah važe
- * promena uloge i blokiranje, bez čekanja da token istekne.
- */
 export async function getSessionUser(req: Request): Promise<SessionUser | null> {
   const token = readToken(req);
   if (!token) return null;
@@ -49,11 +43,10 @@ export async function getSessionUser(req: Request): Promise<SessionUser | null> 
     if (!u || u.isBlocked) return null;
     return { id: u.id, email: u.email, firstName: u.firstName, lastName: u.lastName, role: u.role };
   } catch {
-    return null; // istekao ili neispravan token
+    return null;
   }
 }
 
-/** Zahteva prijavljenog korisnika, i opciono jednu od navedenih uloga. */
 export async function requireUser(req: Request, roles?: UserRole[]): Promise<SessionUser> {
   const user = await getSessionUser(req);
   if (!user) throw unauthorized();

@@ -4,14 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { api } from "@/lib/api-client";
 import type { UserDto } from "@/shared/types";
 
-/**
- * AuthProvider (kao u skripti predmeta): React Context koji celoj aplikaciji
- * daje podatke o prijavljenom korisniku i akcije login, register, logout.
- *
- * Token je u httpOnly kolačiću, pa ga JavaScript ne vidi. Zato pri učitavanju
- * pitamo server ko je prijavljen (GET /api/auth/me).
- */
-
 type RegisterInput = { firstName: string; lastName: string; email: string; password: string };
 
 type AuthContextValue = {
@@ -41,7 +33,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // pri prvom učitavanju aplikacije proveravamo da li postoji važeća sesija
   useEffect(() => {
     api
       .get<{ user: UserDto | null }>("/api/auth/me")
@@ -75,7 +66,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-/** Hook za pristup kontekstu: const { user, login } = useAuth(); */
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth mora biti korišćen unutar <AuthProvider>");

@@ -29,7 +29,6 @@ import { ACCESS_LABEL, TYPE_LABEL, VISIBILITY_LABEL, formatDateTime, pluralGlas 
 
 type Tab = "vote" | "results";
 
-/** Stranica ankete: informacije, glasanje i rezultati uživo. */
 export default function PollPage() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
@@ -51,7 +50,6 @@ export default function PollPage() {
     }
   }, [id]);
 
-  // učitavanje ankete; ponavlja se kad se promeni korisnik (prijava/odjava menja prava)
   useEffect(() => {
     api
       .get<PollDetailDto>(`/api/polls/${id}`)
@@ -62,7 +60,6 @@ export default function PollPage() {
       .catch((e: ApiError) => setError({ status: e.status, message: e.message }));
   }, [id, user?.id]);
 
-  // kad server javi promenu statusa (otvaranje ili zatvaranje), osvežavamo prava i prikaz
   const { results, connected } = usePollStream(id, !!poll, streamVersion, (status) => {
     if (!poll || status === poll.status) return;
     void load();
@@ -74,7 +71,7 @@ export default function PollPage() {
   async function handleVoted() {
     toast("Vaš glas je uspešno zabeležen. Hvala!");
     const d = await load();
-    setStreamVersion((v) => v + 1); // ponovo otvaramo stream da server proveri pravo na rezultate
+    setStreamVersion((v) => v + 1);
     if (d?.permissions.canSeeResults) setTab("results");
   }
 
@@ -102,7 +99,6 @@ export default function PollPage() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0">
-          {/* zaglavlje */}
           <div className="mb-6">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <StatusBadge status={poll.status} />
@@ -188,7 +184,6 @@ export default function PollPage() {
           )}
         </div>
 
-        {/* bočna kartica sa informacijama */}
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           {poll.status === "ACTIVE" && (
             <Card className="bg-gradient-to-br from-brand-600 to-violet-600 p-5 text-white ring-0">

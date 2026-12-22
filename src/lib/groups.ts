@@ -35,7 +35,6 @@ export function toGroupDto(r: {
   };
 }
 
-/** Grupa kojom korisnik upravlja (vlasnik ili admin); inače 404. */
 export async function loadManagedGroup(groupId: string, user: SessionUser) {
   const [group] = await db.select().from(groups).where(eq(groups.id, groupId));
   if (!group || (group.ownerId !== user.id && user.role !== "ADMIN")) throw notFound("Grupa ne postoji.");

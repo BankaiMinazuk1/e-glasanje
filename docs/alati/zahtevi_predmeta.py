@@ -40,7 +40,6 @@ def z(zahtev, status, objasnjenje, gde=None, primer=None):
         d.p(f"**Kako da pokažete:** {primer}")
 
 
-# =====================================================================
 d.h1("Uvod")
 d.p(
     "Ova skripta prati zvanične zahteve predmeta **liniju po liniju**. Svaka linija zahteva je napisana **podebljano** "
@@ -58,7 +57,6 @@ d.p(
     "u kodu, folder `e-glasanje`."
 )
 
-# =====================================================================
 d.h1("Korisnički zahtevi (1.1)")
 z(
     "Verbalni opis aplikacije, njen cilj i namenu.",
@@ -106,7 +104,6 @@ z(
     "Dokumentacija.docx, poglavlje 1, tabela uloga i prava.",
 )
 
-# =====================================================================
 d.h1("Opis i modelovanje sistema (1.2)")
 z(
     "Opis nekoliko karakterističnih slučajeva korišćenja.",
@@ -145,7 +142,6 @@ z(
     "Dokumentacija.docx, poglavlje 2, deo Model podataka.",
 )
 
-# =====================================================================
 d.h1("Izbor tehnologija (1.3)")
 z(
     "Predlog frontend i backend tehnologija koje će biti korišćene.",
@@ -170,7 +166,6 @@ z(
     "Dokumentacija.docx, poglavlje 3 (uz svaku tehnologiju piše i zašto je izabrana).",
 )
 
-# =====================================================================
 d.h1("Implementacija MVP aplikacije (2)")
 z(
     "Implementacija treba da bude usklađena sa prethodno definisanim zahtevima i projektovanim rešenjem.",
@@ -189,7 +184,6 @@ z(
     primer="ceo tok iz Uputstva za korišćenje, deo \"Scenario za odbranu\".",
 )
 
-# =====================================================================
 d.h1("Upravljanje izvornim kodom (2.1)")
 z(
     "Razvoj aplikacije pratiti korišćenjem alata za verzionisanje koda – Git.",
@@ -238,7 +232,6 @@ z(
     "(link u zahtevima predmeta), jer zahteva vaše naloge.",
 )
 
-# =====================================================================
 d.h1("Zahtevi za frontend (2.2)")
 z(
     "Kreirati dinamički veb sajt korišćenjem React biblioteke, Angular veb okvira ili druge odgovarajuće frontend tehnologije.",
@@ -324,7 +317,6 @@ z(
     ],
 )
 
-# =====================================================================
 d.h1("Zahtevi za backend (2.3)")
 z(
     "Kreirati najmanje 5 međusobno povezanih modela.",
@@ -423,7 +415,6 @@ z(
     "kao glasač otvorite http://localhost:3000/api/admin/stats: odgovor je JSON greška 403.",
 )
 
-# =====================================================================
 d.h1("Dokumentacija")
 z(
     "Dokumentacija se izrađuje i dopunjava korišćenjem istog template-a koji je dat u prilogu.",
@@ -433,7 +424,6 @@ z(
     "docs/Dokumentacija.docx (imena, brojevi indeksa i GitHub link su upisani). " + TODO + " upisati ime mentora.",
 )
 
-# =====================================================================
 d.h1("Šta još treba da uradite")
 d.table(
     ["Zadatak", "Kako"],

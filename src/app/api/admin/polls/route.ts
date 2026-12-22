@@ -8,7 +8,6 @@ import { pollListColumns, statusFilter, toPollSummary } from "@/lib/polls";
 import { requireUser } from "@/lib/session";
 import { paginationSchema } from "@/lib/validation";
 
-/** GET /api/admin/polls: sve ankete u sistemu (moderacija). */
 export const GET = route(async (req) => {
   await requireUser(req, ["ADMIN"]);
   const query = parseQuery(

@@ -12,7 +12,7 @@ import struct
 import zipfile
 from xml.sax.saxutils import escape
 
-EMU = 914400  # EMU po inču
+EMU = 914400
 PAGE_W_IN = 6.5
 MAX_H_IN = 8.2
 
@@ -47,7 +47,6 @@ def _inline(text):
 
 
 
-# Članovi tima i GitHub link za tabelu na naslovnoj strani šablona (Rbr, Ime, Prezime, Broj indeksa).
 TEAM = [
     ("Aleksa", "Stojković", "2023/0273"),
     ("Sergej", "Dokić", "2023/0173"),
@@ -94,13 +93,12 @@ class Doc:
     def __init__(self, template):
         self.template = template
         self.body = []
-        self.images = []  # (rid, putanja)
-        self.nums = []  # novi numId-jevi za numerisane liste
+        self.images = []
+        self.nums = []
         self.fig = 0
         self.tab = 0
         self._docpr = 100
 
-    # ---------- osnovni elementi ----------
     def h1(self, text):
         self.body.append(f'<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>{_inline(text)}</w:p>')
 
@@ -240,7 +238,6 @@ class Doc:
         """Tabela ključ-vrednost (npr. opis slučaja korišćenja)."""
         self.table(None, rows, list(widths))
 
-    # ---------- snimanje ----------
     def save(self, out_path, title_page_fn=None, core_title=None):
         work = out_path + ".tmp"
         if os.path.exists(work):
@@ -250,7 +247,6 @@ class Doc:
         docp = os.path.join(work, "word", "document.xml")
         s = io.open(docp, encoding="utf-8").read()
 
-        # naslovna strana šablona = sve do prvog prelaska na novu stranu
         br = s.index('<w:br w:type="page"/>')
         end_p = s.index("</w:p>", br) + len("</w:p>")
         head = s[:end_p]
@@ -261,7 +257,6 @@ class Doc:
         s = head + "".join(self.body) + sect
         io.open(docp, "w", encoding="utf-8", newline="").write(s)
 
-        # numerisane liste: sopstvena apstraktna numeracija (decimalna) + po jedna instanca po listi
         nump = os.path.join(work, "word", "numbering.xml")
         n = io.open(nump, encoding="utf-8").read()
         abstract = (
@@ -278,7 +273,6 @@ class Doc:
         n = n.replace("</w:numbering>", nums + "</w:numbering>")
         io.open(nump, "w", encoding="utf-8", newline="").write(n)
 
-        # slike
         media = os.path.join(work, "word", "media")
         os.makedirs(media, exist_ok=True)
         relp = os.path.join(work, "word", "_rels", "document.xml.rels")
@@ -296,7 +290,6 @@ class Doc:
             ct = ct.replace("<Default Extension=\"rels\"", '<Default Extension="png" ContentType="image/png"/><Default Extension="rels"')
         io.open(ctp, "w", encoding="utf-8", newline="").write(ct)
 
-        # naslov u svojstvima dokumenta
         if core_title:
             corep = os.path.join(work, "docProps", "core.xml")
             if os.path.exists(corep):
@@ -307,7 +300,6 @@ class Doc:
                     c = c.replace("<dc:title/>", f"<dc:title>{escape(core_title)}</dc:title>")
                 io.open(corep, "w", encoding="utf-8", newline="").write(c)
 
-        # pakovanje (bez zapisa za foldere)
         if os.path.exists(out_path):
             os.remove(out_path)
         with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:

@@ -9,10 +9,6 @@ import { getSessionUser, requireUser } from "@/lib/session";
 import { pollInputSchema, pollListQuerySchema } from "@/lib/validation";
 import type { Paginated, PollSummaryDto } from "@/shared/types";
 
-/**
- * GET /api/polls: javne ankete (vidljive i gostima).
- * Query: q (pretraga), status, type, sort (newest|ending|popular), page, pageSize
- */
 export const GET = route(async (req) => {
   const query = parseQuery(req, pollListQuerySchema);
   const user = await getSessionUser(req);
@@ -61,7 +57,6 @@ export const GET = route(async (req) => {
   return NextResponse.json(body);
 });
 
-/** POST /api/polls: kreiranje nove ankete (nacrt) sa pitanjima. Samo organizator i admin. */
 export const POST = route(async (req) => {
   const user = await requireUser(req, ["ORGANIZER", "ADMIN"]);
   const input = await parseBody(req, pollInputSchema);

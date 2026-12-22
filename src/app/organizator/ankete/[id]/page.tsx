@@ -30,7 +30,6 @@ import { ACCESS_LABEL, TYPE_LABEL, VISIBILITY_LABEL, formatDateTime, pluralGlas 
 type Tab = "results" | "access" | "participants";
 type Confirm = null | "publish" | "close" | "delete";
 
-/** Upravljanje anketom (organizator vlasnik ili admin). */
 function ManageContent() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -232,8 +231,6 @@ function ManageContent() {
   );
 }
 
-/* ------------------------------ pozivi ------------------------------ */
-
 function InvitesPanel({ poll }: { poll: PollDetailDto }) {
   const toast = useToast();
   const [invites, setInvites] = useState<InviteDto[] | null>(null);
@@ -254,7 +251,6 @@ function InvitesPanel({ poll }: { poll: PollDetailDto }) {
     api.get<{ items: GroupDto[] }>("/api/groups").then((d) => setGroups(d.items)).catch(() => {});
   }, [load]);
 
-  // predlozi korisnika dok organizator kuca (bar 2 znaka)
   const searchActive = debouncedQ.trim().length >= 2 && q.trim().length >= 2;
   useEffect(() => {
     if (debouncedQ.trim().length < 2) return;
@@ -380,8 +376,6 @@ function InvitesPanel({ poll }: { poll: PollDetailDto }) {
     </div>
   );
 }
-
-/* ------------------------------ učesnici ------------------------------ */
 
 type ParticipantsResponse = {
   anonymous: boolean;

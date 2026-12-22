@@ -15,26 +15,15 @@ import {
   users,
 } from "./schema";
 
-/**
- * Seeder: popunjava bazu početnim (demo) podacima.
- *
- *   npm run db:seed    dodaje podatke koji ne postoje (inkrementalno, kao u skripti:
- *                      fiksni UUID-jevi sprečavaju duplikate)
- *   npm run db:reset   briše SVE podatke i ponovo puni bazu (vremena anketa se računaju od "sada")
- *
- * Svi demo nalozi imaju lozinku: Lozinka123
- */
-
 const RESET = process.argv.includes("--reset");
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const now = Date.now();
 
-// ---------------------------- fiksni ID-jevi ----------------------------
 const U = {
   admin: "7a0a1e00-0000-4000-8000-000000000001",
-  ana: "7a0a1e00-0000-4000-8000-000000000002", // organizatorka
-  marko: "7a0a1e00-0000-4000-8000-000000000003", // organizator
+  ana: "7a0a1e00-0000-4000-8000-000000000002",
+  marko: "7a0a1e00-0000-4000-8000-000000000003",
   jelena: "7a0a1e00-0000-4000-8000-000000000004",
   nikola: "7a0a1e00-0000-4000-8000-000000000005",
   milica: "7a0a1e00-0000-4000-8000-000000000006",
@@ -65,14 +54,13 @@ type QSeed = {
   options?: string[];
 };
 
-/** Upisuje anketu sa pitanjima i vraća ID-jeve pitanja i opcija (za seed glasova). */
 async function createPoll(
   tx: Tx,
   poll: typeof polls.$inferInsert & { id: string },
   qs: QSeed[],
 ) {
   const inserted = await tx.insert(polls).values(poll).onConflictDoNothing().returning({ id: polls.id });
-  if (!inserted.length) return null; // već postoji (inkrementalni seed)
+  if (!inserted.length) return null;
 
   const result: { id: string; type: QSeed["type"]; options: string[] }[] = [];
   for (const [i, q] of qs.entries()) {
@@ -107,7 +95,6 @@ async function createPoll(
   return result;
 }
 
-/** Upisuje glas jednog korisnika (učešće + listić + odgovori), isto kao pravo glasanje. */
 async function seedVote(
   tx: Tx,
   pollId: string,
@@ -139,7 +126,6 @@ async function main() {
   const hash = await bcrypt.hash("Lozinka123", 12);
 
   await db.transaction(async (tx) => {
-    // ---------------------------- korisnici ----------------------------
     await tx
       .insert(users)
       .values([
@@ -155,7 +141,6 @@ async function main() {
       ])
       .onConflictDoNothing();
 
-    // ---------------------------- grupe ----------------------------
     await tx
       .insert(groups)
       .values([
@@ -176,7 +161,6 @@ async function main() {
       ])
       .onConflictDoNothing();
 
-    // ---------------- 1) AKTIVNA javna anonimna anketa, rezultati uživo ----------------
     const nastava = await createPoll(
       tx,
       {
@@ -222,7 +206,6 @@ async function main() {
       }
     }
 
-    // -------- 2) AKTIVNO ograničeno tajno glasanje, rezultati tek po zatvaranju --------
     const izbori = await createPoll(
       tx,
       {
@@ -257,7 +240,6 @@ async function main() {
       ]);
     }
 
-    // ---------------- 3) ZAKAZANA javna anketa (počinje za 2 dana) ----------------
     await createPoll(
       tx,
       {
@@ -280,7 +262,6 @@ async function main() {
       ],
     );
 
-    // ---------------- 4) ZATVORENA javna POIMENIČNA anketa ----------------
     const jezik = await createPoll(
       tx,
       {
@@ -310,7 +291,6 @@ async function main() {
       }
     }
 
-    // ---------------- 5) NACRT ----------------
     await createPoll(
       tx,
       {

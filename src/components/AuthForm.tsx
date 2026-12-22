@@ -10,10 +10,6 @@ import { useToast } from "./providers/ToastProvider";
 import { Logo } from "./layout/Navbar";
 import { Button, Card, ErrorBox, Input } from "./ui";
 
-/**
- * Zajednička forma za prijavu i registraciju (kao AuthForm u skripti).
- * Validacija koristi iste Zod šeme kao server (lib/validation.ts).
- */
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const { login, register } = useAuth();
   const toast = useToast();
@@ -35,7 +31,6 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     e.preventDefault();
     setFormError(null);
 
-    // 1) validacija na klijentu
     const schema = mode === "login" ? loginSchema : registerSchema;
     const parsed = schema.safeParse(form);
     if (!parsed.success) {
@@ -45,13 +40,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       return;
     }
 
-    // 2) poziv API-ja
     setLoading(true);
     try {
       const user =
         mode === "login" ? await login(form.email, form.password) : await register(form);
       toast(mode === "login" ? `Dobro došli, ${user.firstName}!` : "Nalog je napravljen. Dobro došli!");
-      // preusmeravamo samo na lokalne putanje (zaštita od "open redirect")
       const target = next && next.startsWith("/") && !next.startsWith("//") ? next : user.role === "ADMIN" ? "/admin" : user.role === "ORGANIZER" ? "/organizator" : "/moja-glasanja";
       router.push(target);
     } catch (err) {

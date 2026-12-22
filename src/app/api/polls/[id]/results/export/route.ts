@@ -4,7 +4,6 @@ import { computeResults, resultsToCsv } from "@/lib/results";
 import { requireUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 
-/** GET /api/polls/:id/results/export: preuzimanje rezultata kao CSV (vlasnik i admin). */
 export const GET = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

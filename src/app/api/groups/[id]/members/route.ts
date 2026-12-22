@@ -9,7 +9,6 @@ import { requireUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 import { addMemberSchema } from "@/lib/validation";
 
-/** POST /api/groups/:id/members: dodavanje člana po email adresi. */
 export const POST = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Grupa");

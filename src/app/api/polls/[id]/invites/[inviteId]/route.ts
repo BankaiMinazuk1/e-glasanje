@@ -9,7 +9,6 @@ import { requireUser } from "@/lib/session";
 
 type Params = { params: Promise<{ id: string; inviteId: string }> };
 
-/** DELETE /api/polls/:id/invites/:inviteId: uklanjanje poziva (samo pre početka glasanja). */
 export const DELETE = route<Params>(async (req, { params }) => {
   const { id, inviteId } = await params;
   assertUuid(id, "Anketa");

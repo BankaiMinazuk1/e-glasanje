@@ -15,10 +15,6 @@ export const metadata: Metadata = {
     "Platforma za elektronsko glasanje i ankete: jedan glas po korisniku, anonimnost i rezultati u realnom vremenu.",
 };
 
-/**
- * Glavni layout: deli ga svaka stranica. Ovde se postavljaju provajderi
- * konteksta (prijava, obaveštenja), meni i podnožje.
- */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="sr" className={`${geistSans.variable} ${geistMono.variable} h-full`}>

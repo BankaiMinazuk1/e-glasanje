@@ -8,7 +8,6 @@ import { requireUser } from "@/lib/session";
 import { toUserDto, type IdParams } from "@/lib/users";
 import { adminUpdateUserSchema } from "@/lib/validation";
 
-/** PATCH /api/admin/users/:id: promena uloge i blokiranje ili deblokiranje. */
 export const PATCH = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Korisnik");
@@ -37,7 +36,6 @@ export const PATCH = route<IdParams>(async (req, { params }) => {
   return NextResponse.json({ user: toUserDto(updated) });
 });
 
-/** DELETE /api/admin/users/:id: brisanje korisnika (njegove ankete i grupe se brišu kaskadno). */
 export const DELETE = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Korisnik");

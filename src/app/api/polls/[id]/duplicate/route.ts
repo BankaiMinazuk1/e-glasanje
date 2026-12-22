@@ -8,10 +8,6 @@ import { insertQuestions, loadManagedPoll } from "@/lib/polls";
 import { requireUser } from "@/lib/session";
 import type { IdParams } from "@/lib/users";
 
-/**
- * POST /api/polls/:id/duplicate: pravi kopiju ankete kao novi nacrt
- * (ista pitanja, opcije, pravila i pozivi; počinje za 1 sat i traje isto kao original).
- */
 export const POST = route<IdParams>(async (req, { params }) => {
   const { id } = await params;
   assertUuid(id, "Anketa");

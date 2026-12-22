@@ -46,13 +46,11 @@ const color = (a: string) =>
           ? "violet"
           : "slate";
 
-/** Revizioni log: ko je, kada i šta uradio. Sadržaj glasova se nikad ne beleži. */
 export default function AuditLogPage() {
   const [action, setAction] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<Paginated<AuditLogDto> | null>(null);
 
-  // vraćanje na prvu stranu pri promeni filtera (podešavanje state-a tokom rendera, bez efekta)
   const filterKey = [action].join("|");
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (prevFilterKey !== filterKey) {

@@ -25,12 +25,11 @@ export function StatusBadge({ status }: { status: PollStatus }) {
   );
 }
 
-/** Odbrojavanje do početka ili kraja; osvežava se svake sekunde (useEffect + setInterval). */
 export function Countdown({ target, prefix }: { target: string; prefix?: string }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t); // čišćenje intervala kad se komponenta ukloni
+    return () => clearInterval(t);
   }, []);
 
   const diff = Math.max(0, new Date(target).getTime() - now);
@@ -54,7 +53,6 @@ export function PollTimeInfo({ poll }: { poll: Pick<PollSummaryDto, "status" | "
   return <>Početak {formatDateTime(poll.startsAt)}</>;
 }
 
-/** Kartica ankete za liste (istraživanje, moja glasanja). */
 export function PollCard({ poll, href }: { poll: PollSummaryDto; href?: string }) {
   return (
     <Link href={href ?? `/ankete/${poll.id}`} className="group block h-full">

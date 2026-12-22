@@ -7,7 +7,6 @@ import { parseQuery, route } from "@/lib/http";
 import { pollListColumns, statusFilter, toPollSummary } from "@/lib/polls";
 import { requireUser } from "@/lib/session";
 
-/** GET /api/polls/mine: ankete koje je kreirao prijavljeni organizator. */
 export const GET = route(async (req) => {
   const user = await requireUser(req, ["ORGANIZER", "ADMIN"]);
   const query = parseQuery(

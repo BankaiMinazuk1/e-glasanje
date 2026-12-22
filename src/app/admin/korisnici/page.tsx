@@ -12,7 +12,6 @@ import { ROLE_LABEL, formatDate, formatRelative } from "@/lib/format";
 
 type AdminUser = UserDto & { pollCount: number; voteCount: number };
 
-/** Upravljanje korisnicima: pretraga, promena uloge, blokiranje i brisanje. */
 export default function AdminUsersPage() {
   const { user: me } = useAuth();
   const toast = useToast();
@@ -27,7 +26,6 @@ export default function AdminUsersPage() {
     api.get<Paginated<AdminUser>>(`/api/admin/users${qs({ q: debouncedQ, role, page, pageSize: 15 })}`).then(setData);
   }, [debouncedQ, role, page]);
 
-  // vraćanje na prvu stranu pri promeni filtera (podešavanje state-a tokom rendera, bez efekta)
   const filterKey = [debouncedQ, role].join("|");
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (prevFilterKey !== filterKey) {

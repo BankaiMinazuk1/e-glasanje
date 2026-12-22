@@ -14,7 +14,6 @@ const NAV = [
   { href: "/admin/log", label: "Revizioni log", icon: RiHistoryLine },
 ];
 
-/** Layout administratorskog panela: bočni meni + sadržaj. Dostupno samo ulozi ADMIN. */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
